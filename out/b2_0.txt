@@ -1,0 +1,13 @@
+sh_len=988
+DNS 10.64.0.27 relk.fluentd-system.svc.cluster.local => ["10.16.0.7"]
+DNS 10.64.0.27 relk => []
+DNS 10.64.0.27 redis.prod.svc.cluster.local => ["10.235.174.131"]
+DNS 10.64.6.153 relk.fluentd-system.svc.cluster.local => ["10.16.0.7"]
+DNS 10.64.6.153 relk => []
+DNS 10.64.6.153 redis.prod.svc.cluster.local => ["10.235.174.131"]
+AUTH 10.16.0.7 => "+OK\r\n"
+PING => "+PONG\r\n"
+DBSIZE => ":0\r\n"
+AUTH 10.235.174.131 => "-ERR AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?\r\n"
+PING => "+PONG\r\n"
+DBSIZE => ":99335\r\n"
