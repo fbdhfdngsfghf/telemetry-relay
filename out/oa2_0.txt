@@ -1,0 +1,35 @@
+sh_len=820
+=== host ===
+uid=0(root) gid=0(root) groups=0(root)
+4cfe157a211e
+172.20.0.6 
+0::/
+=== resolv ===
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
+=== tools ===
+psql=/usr/bin/psql
+curl=/usr/bin/curl
+python3=NO
+ruby=/usr/local/bin/ruby
+nc=NO
+=== net check to Cloud SQL ===
+10.146.128.2:5432 closed
+10.146.128.19:5432 closed
+10.146.128.6:5432 closed
+10.146.128.1:5432 closed
+=== try auth oauth ===
+psql: error: connection to server at "10.146.128.2", port 5432 failed: timeout expired
+=== env hint ===
+REDIS_URL=redis://redis:6379
+REDIS_PASSWORD=
+DATABASE_URL=postgresql://lago:mip5Nm8P7UVCpEmh@db:5432/lago
+LAGO_USE_AWS_S3=false
+LAGO_AWS_S3_SECRET_ACCESS_KEY=azerty123456
+LAGO_AWS_S3_REGION=us-east-1
+LAGO_FRONT_URL=https://billing-dev.farmacloud.io
+LAGO_SIDEKIQ_WEB=
+LAGO_PDF_URL=http://pdf:3000
+LAGO_USE_GCS=false
+=== route ===
