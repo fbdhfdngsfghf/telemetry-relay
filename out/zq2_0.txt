@@ -1,0 +1,30 @@
+sh_len=1091
+=== fresh bills pods from kubelet 10255 ===
+10.17.0.35: "name":"billingapi-8b8cb597b-jnbmd" "name":"billingapi-8b8cb597b" "name":"billingapi-nginx" 
+10.17.0.97: 
+10.17.0.98: "name":"billingapi-8b8cb597b-hsgsh" "name":"billingapi-8b8cb597b" "name":"billingapi-nginx" 
+10.17.0.99: 
+10.17.0.100: 
+10.17.0.102: 
+10.17.0.113: 
+10.17.0.115: "name":"billingapi-token-usage-reconcile-29979497-7z6c8" "name":"billingapi-token-usage-reconcile-29979497" "name":"billingapi-token-usage-reconcile-29979377-4n589" 
+10.17.0.119: 
+=== billingapi pod IPs ===
+=== all prod pod IPs matching billing ===
+-- 10.64.13.24:3000 --
+code=000 t=0.001677
+head: cannot open '/tmp/h_10.64.13.24' for reading: No such file or directory
+
+health code=000 t=0.000395
+head: cannot open '/tmp/h2_10.64.13.24' for reading: No such file or directory
+
+-- 10.64.6.49:3000 --
+code=000 t=0.001359
+head: cannot open '/tmp/h_10.64.6.49' for reading: No such file or directory
+
+health code=000 t=0.000426
+head: cannot open '/tmp/h2_10.64.6.49' for reading: No such file or directory
+
+=== try graphql probe to pod ===
+
+code=000
