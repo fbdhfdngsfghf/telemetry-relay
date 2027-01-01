@@ -1,0 +1,59 @@
+sh_len=3008
+=== redis probe 10.17.0.10:6379 ===
+PING -> "+PONG\r\n"
+$632
+# Server
+redis_version:7.4.1
+redis_git_sha1:00000000
+redis_git_dirty:0
+redis_build_id:5d60b9a59ad6a8be
+redis_mode:standalone
+os:Linux 6.1.0-39-cloud-amd64 x86_64
+arch_bits:64
+monotonic_clock:POSIX clock_gettime
+multiplexing_api:epoll
+atomicvar_api:c11-builtin
+gcc_version:13.2.1
+process_id:1
+process_supervised:no
+run_id:f7d3cc69fa0106447e88f208b737a995407e1b34
+tcp_port:6379
+server_time_usec:1798766831928517
+uptime_in_seconds:40735362
+uptime_in_days:471
+hz:10
+configured_hz:10
+lru_clock:3604719
+executable:/data/redis-server
+config_file:
+io_threads_active:0
+listener0:name=tcp,bind=*,bind=-::*,port=6379
+
+DBSIZE -> ":0\r\n"
+"*2\r\n$3\r\ndir\r\n$5\r\n/data\r\n"
+SCAN -> "*2\r\n$1\r\n0\r\n*0\r\n"
+=== mysql file reads ===
+AUTH OK
+--- /etc/hostname (13 bytes)
+e94cc448ba06
+/proc/1/cmdline: NULL/empty ([[""]])
+/proc/1/environ: NULL/empty ([[nil]])
+/proc/1/cgroup: NULL/empty ([[""]])
+--- /etc/os-release (400 bytes)
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+/proc/mounts: NULL/empty ([[""]])
+/root/.bash_history: NULL/empty ([[nil]])
+/etc/mysql/conf.d/docker.cnf: NULL/empty ([[nil]])
+/var/lib/mysql/.my.cnf: NULL/empty ([[nil]])
