@@ -1,7 +1,9 @@
 sh_len=1058
 COPY 1
 == grants ==
+psql:/tmp/qa2.sql:2: NOTICE:  role "postgres" is already a member of role "oauth"
 GRANT ROLE
+psql:/tmp/qa2.sql:3: NOTICE:  role "postgres" is already a member of role "inpr3mium"
 GRANT ROLE
 SET
 inpr3mium
@@ -143,5 +145,4 @@ beb6a3e0-4aba-4255-8ad0-23b0ab6fcb0b|fedefarma-home|$2y$10$kFAinmy/Dl9TEQ5aj9Hmf
 1ded10cc-b229-485b-bdf6-dbab69c9ac51|unefarma-novaltia|$2y$10$6Fi18.yf4gA.dBc5DFVKy./Zyvx6CtGpb5lgwZMzNTYyMzMOBDnCS|unefarma-novaltia||t|||t|f|#000000|#000000|#000000|eab46820-1bce-40ac-9c8c-d2172430187c|f||&8RZL74**w^O@#WQ|f||||f|f|
 ce3c212f-2caf-4ded-bedd-959f0153d30c|unefarma-cofas|$2y$10$3zxtngChLc3R3jnF6aYVk.Zwk.kXRcBKcYkvPdv0o/XERBuVNKH/W|unefarma-cofas||t|||t|f|#000000|#000000|#000000|e95038e0-35f4-42bf-a06c-5d9514ffb58b|f||Y&dmjZmOK8^c%15e|f||||f|f|
 7d298cc6-2b9e-4ae4-bbfb-2de71a73c956|unefarma-no-unnefar|$2y$10$ZZ3gG3qyXUcIoJubRgvpc.QvO0B.n7bDttsx2mlmWI2gMb4OGXfI.|unefarma-no-unnefar||t|||t|f|#000000|#000000|#000000|6fca51ad-55cd-4ebe-9328-14b5a8b4644f|f||&5WTs!%BrnHCfV8M|t||||f|f|
-7775b986-4a97-4347-985b-a3024460a0a7|acofarma-prod|$2y$10$jOzIfgmKwBWLIvljYjbigONvhLWVhe/19F.FKOm08Zx4vgQvaRKJe|Acofarma Unnefar|https://apifarmacloud.unnefar.es:8485/api/token/acofarma|t|||t|f|#000000|#000000|#000000|7448cb56-73a6-11ec-90d6-0242ac120003|f|https://apifarmacloud.unnefar.es:8485/api/login/acofarma|4bM5rMA7RApLzZ|f||||f|f|
-007f6ac5-7505-4117-8a30-50746cf8b4db|nofarma-prod|$2
+7775b986-4a97-4347-985b-a3024460a0a7|acofarma-prod|$2y$10$jOzIfgmKwBWLIvljYjbigONvhLWVhe/19F.FKOm08Zx4vgQvaRKJe|Acofarma Unnefar|https://apifarmacloud.unnefar.es:8485/api/token/acofarma|t|||t|f|#000000|#000000|#000000|7448c
