@@ -1,0 +1,7 @@
+sh_len=301
+WHOAMI: uid=0(root) gid=0(root) groups=0(root) HOST: 4cfe157a211e
+/usr/bin/psql
+/usr/bin/curl
+--- pg check ---
+lago|PostgreSQL 15.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 11.2.1_git20220219) 11.2.1 20220219, 64-bit
+t
