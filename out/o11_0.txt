@@ -1,0 +1,271 @@
+sh_len=2185
+layers:
+31417824 225 91635313 271 11141026 493 25977772 2451 245 8717 337053836 542915 1384029 312 14731857 10454 214 35582290 6679 126 3529564 42841202 742639 363 13560839 23718 32 14323214 499 23707 23713 23716 23713 130 174 197 208 231 250 267 287 300 318 333 375 404 416 465 502 571 
+layer 31417824 sha256:b7f91549542cca4b35a34cdee5364339f17468971ea730bb072864d3e78c8b94
+layer 225 sha256:0754b57b9b7d3a089ca18ba98121861a56ce2624c2875a8e7bf8b21a7957eec8
+layer 91635313 sha256:71e5060f3937930b5fa3d39f56adf3c2acfea72741014d1969f3f437e5835631
+layer 271 sha256:f25a6e74b7f558f50a59c2efa94a62c44a6323861b0c76e6d2144078ab6c5ed4
+layer 11141026 sha256:3f7a772f036393047236f65c6c867b94fa57e0511f474ff481c952a65a71fceb
+layer 493 sha256:ee48c9e915e2dd40c39ae18f810d78b2c15b32934c127471007d491529a325f1
+layer 25977772 sha256:db2d9f727193e2947dcb41c968eda27c31b1b353068a87cdd1fbf47bdfa42a59
+layer 2451 sha256:a852cd97958a0d679ec335c8a9fd177ef377a79b0e9f2dea8ec87b3a9d56ce5a
+layer 245 sha256:ebd89704cb2adf4bd774a09619c1a15acf1ac3ef1ca4b3658fa32c212f6f89d0
+layer 8717 sha256:a4550c4cc3fd54f2fc90a82b0720ec4074155ea5059480d671341457effadac8
+skip big 337053836 sha256:97d312bb1deaf0291b6fa7ffd27f3444be2faa9bb93baa4508af67061cfb61d6
+layer 542915 sha256:2a69df7b0c41dacd3f96bd4ade55e7cb45644acf18eea8ece71d74da8084a328
+layer 1384029 sha256:7678dec2615b312d53b9b0400c8a80dde6f71aa3d6a65d728b6853d5d2214b9e
+layer 312 sha256:82b6cdf22e1afd736a2f0a3ed584bc70a9bed0f74357600878871b99fbf18c8c
+layer 14731857 sha256:91ee80b957ecf3988f362d8d9c61352166d119023ca4ec31da8c639661781897
+layer 10454 sha256:1f89844b3a5712d8863209253281783f3e69d79dc67b5bb88ddbb08dc2c59ba9
+layer 214 sha256:6b913192815351f7157445721818f882025057bb3121e89524369af31cc891bd
+layer 35582290 sha256:ad9213070abff129a59babda1d7824eea77cb6b0653fb243f8792b2c864220bc
+--- usr/lib/node_modules/npm/node_modules/psl/.env
+layer 6679 sha256:87eedb94140c3f3c49b8c7b57261678c59c24053aefc2028ccf62d9962986f7e
+layer 126 sha256:7179d154679f6d5dde2995c435335d40f6aa9769f2f7019f3d15f580ac74fec5
+layer 3529564 sha256:f5b8df2bb12ce26e6a70dc8cbf96a0f2a6163a92e6effd0a7f6ed5d5ce7b11ee
+layer 42841202 sha256:8acd1317bf4310d2b41daa8e3c0ff6cf03db8acb0c5f509f906cb9b80ab2d601
+layer 742639 sha256:a461e29bebd916a50ef78c92d3549afd38eea384b7ac091841d26f57f3bf9c09
+layer 363 sha256:e75f6b59380337d8483b52d024c0bc31ea9fae959aaf440c517563f2099e4f5b
+layer 13560839 sha256:b78ac76d7e2e9ffadfc69ba3afc41db8f390b3b912ea9c1ff25e57b770090961
+layer 23718 sha256:ec78da7c679aaf0b9bb9b05ada189aa2d800eac601cba11b945796b4add3f375
+layer 32 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+layer 14323214 sha256:72edbd0eaaa5d3c31027d73228b4b68d78ca80d3bb2a9be5ed9c69d6e8fa8866
+--- web/.env.dist
+# External docker network
+EXTERNAL_NET=farmapremium
+
+# User
+USER=yourname
+USER_ID=1000
+USER_NAME="Your Git Name"
+USER_EMAIL=name@domain.com
+
+# Nginx
+HTTP_WEB_URL=gateway-local.farmacloud.io
+HTTP_WEB_PORT=8000
+
+# PostGresSQL external
+POSTGRES_EXTERNAL_IP=10.16.0.2
+
+# Redis devel
+REDIS_IP=10.16.0.2
+
+#Auth
+CLIENT_AUTHORIZE_URL=https://accountsbackend-dev.farmacloud.io/client/authorize
+LOGIN_AUTHORIZE_URL=https://accounts-dev.farmacloud.io/login
+TOKEN_URL=https://accounts-dev.farmacloud.io/access_token
+SIGN_UP_AUTHORIZE_URL=https://accounts-dev.farmacloud.io/signup
+
+#Auth
+OAUTH_HOST=https://accounts-dev.farmacloud.io
+OAUTH_TOKEN_HOST=https://accountsbackend-dev.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+
+# XDEBUG
+XDEBUG_CLIENT_PORT=9000
+XDEBUG_CLIENT_HOST=1
+XDEBUG_START_WITH_REQUEST=yes
+
+# BucketApi
+BUCKET_API_HOST=bucketapi
+
+IDENTITY_PROVIDER_HOST=accountsbackend
+
+# Microservices
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billing-api
+PRODUCT_CLOUD_API=productcloud
+
+IT_MANAGER_HOST=fc-it-manager
+IT_MANAGER_TOKEN=
+
+
+SHORTURL_API=https://foo.bar
+SHORTURL_TOKEN=xyz
+
+GOOGLE_CHAT_TOKEN=
+GOOGLE_CHAT_KEY=
+
+# Autologin (FAR-746). Clave HMAC-SHA256 del enlace de autologin, la MISMA que en accountsbackend del
+# mismo entorno. Generar con `openssl rand -base64 48`
+AUTOLOGIN_HMAC_SECRET=
+layer 499 sha256:5eeb397bd5f063a1317a750513f5fa0b83041882ec079fe2f7a5e1b4ba59b3ac
+layer 23707 sha256:e349ee026579abf5b97d940d65755d703116ed2d4743823165f8654966957f46
+layer 23713 sha256:fbd982c5bbd679d9a3be192bff19395055bcce58f8ed0ee94fd8cec703124fd2
+layer 23716 sha256:73bd52a2039a34dc25ebe7e03d291c17db8b5af034fb4806beb7260ed05b7baa
+layer 23713 sha256:d8a1fdd76006cab22a6cdb9ba9124aead185ee277de441a0501e98b6a00d817b
+layer 130 sha256:ed219136c383d27999b87985948f8bbb40e16fa6c0668b835f04f2389cde5221
+layer 174 sha256:d6baf31bcc43896a6526743d6ff9dae50c5e697500a601ae5fac159856305bb7
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+layer 197 sha256:ef0f8fd6e32f4f2706c26fbe5b2f0257d61d11a28b28bce0997ce59908e57916
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+layer 208 sha256:d41c5c772f76d59f13a1e8e2a77e60c18a1885b4c221db1f51e78da6ca4c8b1f
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+layer 231 sha256:2e09748aa4c64881febff9cae253432615dd37901a85a6dcf65516dca8fcfd9f
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+layer 250 sha256:c82b9bbcbfc30ff829c76560a979dc3ab75ca24be09a7e1474daf2c35cfb3403
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+layer 267 sha256:b47d3e9d9275db78c1aee913b14337ae0b63345b5166921160bc46979c5a65f9
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+layer 287 sha256:e27f51fce4e8ac3cf75266a8dcdb8b70494f7671922e3807c27fc607c98cca4e
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+layer 300 sha256:64d218bc9bb365909ec7627f481589e975c996d9aa379253d489bdb3fceba03e
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+layer 318 sha256:a2a94941c1920c08d857ff882007b6a3130e7d19e7587045fd16f0211ba08f66
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+layer 333 sha256:8116eb9d85a902229ce75bfb903c27edbfb1e9eeb4f353eb34364d380274b249
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+layer 375 sha256:98457faf21f3e38fca7a90b3e40af6e28c8c27d042f4b0de1ac6f574531df110
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+layer 404 sha256:511f1783fbff8d12a9be451d68c46dbe311b5991cf2b02c73f956e3e834678df
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+SHORTURL_API=https://fc.gl/yourls-api.php?
+layer 416 sha256:da3ff252b1af311f41f0e08255f42b11d5c38ea51901a1e5630deab445e848af
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+SHORTURL_API=https://fc.gl/yourls-api.php?
+SHORTURL_TOKEN=4974ed52e9
+layer 465 sha256:516db5265576a2014911df5a221432fa71a5e8f478baf4e5e95e132498823882
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+SHORTURL_API=https://fc.gl/yourls-api.php?
+SHORTURL_TOKEN=4974ed52e9
+GOOGLE_CHAT_KEY=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI
+layer 502 sha256:48365c79c18c9abba3c6c38ef673435ed1f6727d9398518a91ebb327538b0786
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+SHORTURL_API=https://fc.gl/yourls-api.php?
+SHORTURL_TOKEN=4974ed52e9
+GOOGLE_CHAT_KEY=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI
+GOOGLE_CHAT_TOKEN=RwNm2AauCA4L6k66zfYpEGBqG4PZk-fb77dZC97bsjk
+layer 571 sha256:caadf041eeed0ba01ec0694af9d0e28e553e3ae40edeeac1d8f4ae78af4f88cc
+--- web/.env
+OAUTH_HOST=https://accounts.farmacloud.io
+OAUTH_CONTAINER=accountsbackend
+OAUTH_TOKEN_HOST=https://accountsbackend.farmacloud.io
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+COREBACK_API=coreback
+PROFILE_API=profileapi
+MARKETPLACE_API=marketplaceapi
+BILLING_API=billingapi
+PRODUCT_CLOUD_API=productcloud
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+SHORTURL_API=https://fc.gl/yourls-api.php?
+SHORTURL_TOKEN=4974ed52e9
+GOOGLE_CHAT_KEY=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI
+GOOGLE_CHAT_TOKEN=RwNm2AauCA4L6k66zfYpEGBqG4PZk-fb77dZC97bsjk
+AUTOLOGIN_HMAC_SECRET=zW297N6x3VnWHncqZ9As1NGjav2LqVaO0n0NJiyZLR4gHFStcPQ5+skGpZdglWVG
+== grep cpay in gateway ==
+== gateway .env files found ==
+/tmp/gw/usr/lib/node_modules/npm/node_modules/psl/.env
+/tmp/gw/web/.env
