@@ -1,0 +1,17 @@
+sh_len=891
+10.17.0.35 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.4 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.97 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.98 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.99 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.100 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.102 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.113 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.115 k10250_healthz=401 k10250_pods=401 api6443=000
+10.17.0.119 k10250_healthz=401 k10250_pods=401 api6443=000
+--- try exec endpoint anonymous ---
+exec=401
+Unauthorized
+--- 10255 pods on one node ---
+10255=200
+160800 /tmp/p.json
