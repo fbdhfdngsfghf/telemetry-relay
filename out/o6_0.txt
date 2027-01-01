@@ -1,0 +1,62 @@
+sh_len=623
+== web tree ==
+total 444
+drwxr-xr-x 13 root root       4096 Dec 31 18:32 .
+drwxr-xr-x 22 root root       4096 Jan  1 13:44 ..
+drwxr-xr-x  5 root www-data   4096 Dec 31 18:31 .agent-os
+-rw-r--r--  1 root www-data    676 Dec 31 18:31 .dockerignore
+-rw-r--r--  1 root www-data   1666 Dec 31 18:32 .env
+-rw-r--r--  1 root www-data   2566 Dec 31 18:31 .env.dist
+drwxr-xr-x  3 root www-data   4096 Dec 31 18:31 .github
+-rwxr-xr-x  1 root root          0 Jan  1  1970 .wh..wh..opq
+-rw-r--r--  1 root www-data   8760 Dec 31 18:31 CLAUDE.md
+-rw-r--r--  1 root www-data    583 Dec 31 18:31 CONTRIBUTING.md
+-rw-r--r--  1 root www-data   7326 Dec 31 18:31 Jenkinsfile
+-rw-r--r--  1 root www-data   4239 Dec 31 18:31 README.md
+drwxr-xr-x  2 root www-data   4096 Dec 31 18:32 bin
+-rw-r--r--  1 root www-data   4039 Dec 31 18:31 composer.json
+-rw-r--r--  1 root www-data 325735 Dec 31 18:32 composer.lock
+drwxr-xr-x  4 root www-data   4096 Dec 31 18:31 config
+-rw-r--r--  1 root www-data   4121 Dec 31 18:31 default.conf
+-rw-r--r--  1 root www-data    464 Dec 31 18:31 depfile.yaml
+drwxr-xr-x  5 root www-data   4096 Dec 31 18:31 docs
+drwxr-xr-x  6 root www-data   4096 Dec 31 18:31 etc
+drwxr-xr-x  2 root www-data   4096 Dec 31 18:31 hooks
+-rw-r--r--  1 root www-data   1056 Dec 31 18:31 nginx.conf
+-rw-rw----  1 root www-data   1674 Dec 31 18:31 private.key
+drwxr-xr-x  4 root www-data   4096 Dec 31 18:31 public
+-rw-rw----  1 root www-data    450 Dec 31 18:31 public.key
+drwxr-xr-x  3 root www-data   4096 Dec 31 18:31 src
+drwxr-xr-x  4 root www-data   4096 Dec 31 18:31 tests
+drwxr-xr-x 34 root www-data   4096 Dec 31 18:32 vendor
+== grep cpay ==
+/tmp/ab/root/.npm/_cacache/content-v2/sha512/85/d4/97bddaa02603c7f54cf7cd38c60e5226e629d1f37fa1901f127cb06824ba7e3aef88ec82c3e491a8ecdab160015ce77fd66a5c7d403458c5a092d90d05d1
+== grep credencial (word) ==
+/tmp/ab/web/tests/unit/Api/UI/Http/Controller/ResolveIdentityControllerTest.php
+/tmp/ab/web/tests/unit/Api/Infrastructure/Repositories/ClientRepositoryTest.php
+/tmp/ab/web/tests/unit/Api/Infrastructure/Logger/SensitiveContextProcessorTest.php
+/tmp/ab/web/tests/unit/Api/Infrastructure/OAuth/InternalClientCredentialsTest.php
+/tmp/ab/web/docs/postman/farmacloud-oauth-oidc.postman_collection.json
+/tmp/ab/web/docs/postman/README.md
+/tmp/ab/web/docs/silent_authorize_token_exchange.md
+/tmp/ab/web/.env.dist
+/tmp/ab/web/config/Dependencies/Infrastructure.php
+/tmp/ab/web/.agent-os/specs/2026-07-16-resource-indicators-auth-code/sub-specs/technical-spec.md
+/tmp/ab/web/.agent-os/specs/2026-10-01-client-resource-validation/sub-specs/technical-spec.md
+/tmp/ab/web/.agent-os/specs/2026-06-21-resolve-identity-endpoint/plan.md
+/tmp/ab/web/src/Api/UI/Http/Controller/SilentAuthorizeController.php
+/tmp/ab/web/src/Api/UI/Http/Controller/ResolveIdentityController.php
+/tmp/ab/web/src/Api/Infrastructure/Repositories/ClientRepository.php
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbRefreshOriginProvider.php
+/tmp/ab/web/src/Api/Infrastructure/OAuth/InternalClientCredentials.php
+== cpay context ==
+== find env/config files ==
+/tmp/ab/web/.env
+/tmp/ab/web/.env.dist
+total 12
+drwxr-xr-x  3 root     root     4096 Nov 21  2023 .
+drwxr-xr-x 12 root     root     4096 Nov 21  2023 ..
+-rwxr-xr-x  1 root     root        0 Jan  1  1970 .wh..wh..opq
+drwxrwxrwt  2 www-data www-data 4096 Nov 21  2023 html
+php.tar.xz
+php.tar.xz.asc
