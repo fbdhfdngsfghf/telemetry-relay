@@ -1,0 +1,46 @@
+sh_len=2099
+######## gateway-php
+prod digest=sha256:694ae0765a7dfd4133468d1eeb5a4f1c87ff1f16b0354c9fc1d1e0227d841c82
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:d496af466d47b8ce4345ed2f25b215cf46d1874983fcafa1294e0ab1d2b9ae45
+LAYERS=595MB
+######## coreback-php
+prod digest=sha256:f78d051bee2c034de948e845dd2262a16e6c9942520fad5d58bce1efcb9e4909
+mediaType=application/vnd.docker.distribution.manifest.v2+json
+sha256:6069900246ec6c71e5ed6af7d73cb6b635f0f48d6a8ff5e06ee10055162485ad
+LAYERS=470MB
+######## profileapi-php
+prod digest=sha256:606790db73aa107f26a0e585731617ac4c0f9a7e9900254e3e5f84ef5f5ea747
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:8362b7d6c4d81e863cb98f7ab09ce8d9138b1a83bf936acfe046fe83bac7e121
+LAYERS=464MB
+######## marketplaceapi-php
+prod digest=sha256:5200210ce8705c42a912b854609ab6df003d2c0bcc6b1207ef1b9a27ab819179
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:cd4728c741a6360ab17c417f4bc7d0935f61f1c0dd263e30cc1cb50d0966a401
+LAYERS=463MB
+######## billingapi-php
+prod digest=sha256:ed61c3ffb7b1362923effa199dc502edaedfa6f1e886fd8aa775ebde1b0a648f
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:7d7a8f0e58a061c831a97ad9b21c06a846156aa0c99cfdf1ad6cd5f16e085879
+LAYERS=685MB
+######## productcloud-php
+prod digest=sha256:4a5f11c63ea67f9342cb3f3a8e8146345c1f6fb81900058e7b66b3c1e1186d64
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:699f75459e8bdcf27d9ad7a60eeb0cc13076841ae46c6f2242faed29d27e1997
+LAYERS=574MB
+######## bucketapi-php
+prod digest=sha256:9634d24ad48054e38fc484b7c0d7bbe8413e4ed816a770e843bb672bf6799eab
+mediaType=application/vnd.docker.distribution.manifest.v2+json
+sha256:116a25af851ed9717c079180982b289fa105554ba9c1940ce28d262822696617
+LAYERS=579MB
+######## itmanager-php
+prod digest=sha256:f68381c0820e89aa4b9d4bdd6aab1463a19668bb5fa0cf64e8bcedcd130b8886
+mediaType=application/vnd.docker.distribution.manifest.v2+json
+sha256:38058cb39231a2757bbf933ac9de82ae662065f1cb73976e50120417f3cc06b8
+LAYERS=482MB
+######## gatewaytrace-php
+prod digest=sha256:f16138e8f77fc67646e851cf0b49e2bd86061f0d63596aaaa217c19d0ce6ef8f
+mediaType=application/vnd.oci.image.index.v1+json
+sha256:281da3dc635ecc9c81226aa775d5c0da126929f5aaf9f1e8efbc1c2f761179f1
+LAYERS=682MB
