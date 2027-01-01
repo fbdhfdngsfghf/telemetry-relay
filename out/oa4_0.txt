@@ -1,0 +1,4 @@
+sh_len=3275
+mariadb => [[["11.6.2-MariaDB-ubu2404", "root@%", "e94cc448ba06", "debian-linux-gnu", "x86_64"]], [["/usr/lib/mysql/plugin/", nil, "0", "e94cc448ba06.log", "/var/lib/mysql/"]], [["GRANT ALL PRIVILEGES ON *.* TO `root`@`%` IDENTIFIED BY PASSWORD '*0FCFB43E00BF3D0C187B5BF0507434D81B5D9C24' WITH GRANT OPTION"], ["GRANT PROXY ON ''@'%' TO 'root'@'%' WITH GRANT OPTION"]], [["mariadb.sys", "localhost", "N", "N"], ["root", "localhost", "Y", "Y"], ["root", "%", "Y", "Y"], ["healthcheck", "127.0.0.1", "N", "N"], ["healthcheck", "::1", "N", "N"], ["healthcheck", "localhost", "N", "N"]]]
+redis_prod !! IO::TimeoutError: connect(2) for "10.235.174.131" port 6379
+kube_api !! Errno::ECONNREFUSED: Connection refused - connect(2) for "10.64.0.1" port 443
