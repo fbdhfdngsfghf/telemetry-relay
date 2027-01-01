@@ -1,0 +1,20 @@
+sh_len=2539
+COPY 1
+SET
+SET
+== oids ==
+10|cloudsqladmin
+16385|cloudsqlsuperuser
+16388|postgres
+16467|oauth
+16692|inpr3mium
+== has_table_priv ==
+t|t
+== cpay/farmacloud.ar grep small tables ==
+DO
+== scanned tables ==
+35
+== client count ==
+122
+---RC=0
+
