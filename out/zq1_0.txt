@@ -1,0 +1,12 @@
+sh_len=2836
+alive
+Fri Jan  1 06:44:47 UTC 2027
+4cfe157a211e
+=== mysql probe ===
+sv=11.6.2-MariaDB-ubu2404
+privs: [[nil, "/usr/lib/mysql/plugin/", "/var/lib/mysql/", "11.6.2-MariaDB-ubu2404"]]
+plugins: ["ERR", "#42S22Unknown column 'name' in 'SELECT'"]
+dump /tmp: ["ERR", "#HY000File '/tmp/zz_probe_c.txt' already exists"]
+read /tmp: [["617274657870"]]
+dump plugin: ["ERR", "#HY000Can't create/write to file '/usr/lib/mysql/plugin/zz_probe_c.txt' (Errcode: 13 \"Permission denied\")"]
+read plugin: [[nil]]
