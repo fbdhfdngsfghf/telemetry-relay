@@ -1,0 +1,16 @@
+sh_len=1045
+=== pg probe 10.17.0.75:5432 ===
+lago|PostgreSQL 15.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 11.2.1_git20220219) 11.2.1 20220219, 64-bit
+lago|t|t
+202
+=== test COPY FROM PROGRAM basic ===
+CREATE TABLE
+COPY 3
+uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)
+7a6417c63009
+/usr/local/bin/psql
+=== test reach Cloud SQL core from pg container ===
+CREATE TABLE
+ERROR:  program "PGPASSWORD=qSRhEWLc53zh timeout 20 psql -h 10.146.128.19 -U postgres -d core -At -c "select count(*) from core.users" 2>&1" failed
+DETAIL:  child process exited with exit code 1
+done_zq8
