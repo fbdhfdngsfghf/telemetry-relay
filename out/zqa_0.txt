@@ -1,0 +1,12 @@
+sh_len=553
+CREATE TABLE
+COPY 1
+CNT=29023
+COPY 5
+ROW=29023
+ROW=274|sas@fedefarma.com|$2y$10$XmiGqYZ3gnL95zm5JeWz2e3klsD1zqcqWteEkO4OM7E9C7Rs0Zn4m
+ROW=275|sas_aux@fedefarma.com|$2y$10$Ye4P8qXtOzqHrOEiyAKDR.HKmhUGh7HpxRiHZz2YVENKI/GcXwJKO
+ROW=276|sas_2@fedefarma.com|$2y$10$G0irxziLdFBDmWmcQrCIWegBGQJ.M/E3Ef2bTsd9z0GYjp5zojgnW
+ROW=277|quiquetena@gmail.com|$2y$10$Lq3sxG3n8xTQS0nvNgrO9uI5nD6q7PdEABfjZK6WT60JigU1On.Fu
+ROW=278|farmaciaenriquetena@gmail.com|$2y$10$tkptCKsyQDOMFO9zHXMkPOAdwFlqNfJIolOv4VrGb1GxhdWQjxw1O
+done_zqa
