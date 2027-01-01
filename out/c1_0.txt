@@ -1,0 +1,10 @@
+sh_len=224
+IN=root HOST=fb79494be6d7 PWD=/app
+Fri Jan  1 02:04:14 UTC 2027
+--- env keys
+HOSTNAME=fb79494be6d7
+LAGO_OAUTH_PROXY_URL=https://proxy.getlago.com
+--- resolve redis
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
