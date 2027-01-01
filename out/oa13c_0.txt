@@ -1,0 +1,9 @@
+sh_len=2487
+COPY 1
+SET
+SET
+== max created/expires ==
+psql:/tmp/qa4.sql:4: ERROR:  canceling statement due to statement timeout
+Terminated
+---RC=143
+
