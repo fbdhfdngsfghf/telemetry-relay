@@ -1,0 +1,36 @@
+sh_len=641
+== signup POST /api/v1/users ==
+code=403
+HTTP/1.1 403 Forbidden
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Length: 457
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/json
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: no-referrer
+X-Appsmith-Request-Id: f542c62c-07b8-4595-9cfe-5d28b0993a02
+X-Content-Type-Options: nosniff
+X-Mdc-Thread: nioEventLoopGroup-3-1
+X-Request-Id: invalid_request_id
+X-Xss-Protection: 0
+Date: Fri, 01 Jan 2027 01:56:02 GMT
+
+{"responseMeta":{"status":403,"success":false,"error":{"code":"AE-SGN-4033","title":"INTERNAL_ERROR","message":"Signup is restricted on this instance of Appsmith. Please contact the administrator to get an invite for user roomydrepeatebeac7@icloud.com.","errorType":"Signup disabled"}},"errorDisplay":"AE-SGN-4033: Signup is restricted on this instance of Appsmith. Please contact the administrator to get an invite for user roomydrepeatebeac7@icloud.com."}
+== login POST /api/v1/login ==
+code=302
+HTTP/1.1 302 Found
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Length: 0
+Content-Security-Policy: frame-ancestors 'self'
+Expires: 0
+Location: //user/login?error=true
+Pragma: no-cache
+Referrer-Policy: no-referrer
+X-Appsmith-Request-Id: 4be88297-9962-464a-9d89-ce1b7e236483
+X-Content-Type-Options: nosniff
+X-Request-Id: invalid_request_id
+X-Xss-Protection: 0
+Date: Fri, 01 Jan 2027 01:56:02 GMT
+
+
