@@ -47,7 +47,7 @@ public.user_status
 public.users
 === .2 billing: tables ===
 === .2 oauth: tables top ===
-public.access_token 173 GB rows=2952896
+public.access_token 173 GB rows=2952897
 public.access_code 9780 MB rows=1880501
 public.revoked_codes 5062 MB rows=19248706
 public.revoked_tokens 320 MB rows=1212926
