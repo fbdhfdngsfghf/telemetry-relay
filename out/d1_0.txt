@@ -1,0 +1,19 @@
+sh_len=881
+== id/date
+uid=0(root) gid=0(root) groups=0(root)
+fb79494be6d7
+Fri Jan  1 02:09:32 UTC 2027
+== dns
+productcloud -> NO
+productcloud.prod.svc.cluster.local -> NO
+mcp-productcloud -> NO
+mcp-productcloud.prod.svc.cluster.local -> NO
+meilisearch -> NO
+meilisearch-productcloud -> NO
+redis.prod.svc.cluster.local -> NO
+== pc root
+== pc GET products/x
+== pc GET products list
+== pc search
+== mcp pod health
+== mcp well-known
