@@ -1,0 +1,347 @@
+sh_len=459
+== .env ==
+# Nginx
+IDENTITY_PROVIDER_HOST=https://accountsbackend.farmacloud.io
+
+# External resources
+POSTGRES_IP=postgres
+REDIS_IP=redis
+
+# IT-Manager
+IT_MANAGER_HOST=itmanager
+IT_MANAGER_TOKEN=T4xokfA3Ownoz2OryhDJVigejscoqSQIg8aAQLAy
+
+# DB
+OAUTH_DB_HOST=pgsql:host=postgres;port=5432;dbname=oauth
+OAUTH_DB_USER=oauth
+OAUTH_DB_PASSWORD='67Z8So*N2$lQ'
+
+# Farmacloud
+FARMACLOUD_USER=farmacloud-prod
+FARMACLOUD_PASSWORD='#@hFR$78C4cv!#x'
+FARMACLOUD_MIGRATION_USER=farmacloud-migration
+FARMACLOUD_MIGRATION_PASSWORD='JRJ9pb@7R2*dHzb'
+FARMACLOUD_DASHBOARD=https://app.farmacloud.io/
+
+# Fedefarma
+FEDEFARMA_USER=fedefarma-prod
+FEDEFARMA_PASSWORD='&Ji43UmMK8@#9Qg'
+
+# Unnefar
+UNNERFAR_USER=unnefar-prod
+UNNERFAR_PASSWORD='Fj7B*DPF%%3h0Ck'
+
+# NoFarma
+NOFARMA_USER=nofarma-prod
+NOFARMA_PASSWORD='fv#e%CN84Zao'
+
+# Iconika
+ICONIKA_USER=iconika-prod
+ICONIKA_PASSWORD='@%TuT2Qzy'
+
+#Microservices
+COREBACK_API=coreback
+GATEWAY_API=gateway
+
+# Profile api db
+PROFILE_DB_HOST=pgsql:host=postgresql-profileapi-read-dev;port=5432;dbname=profile-api
+PROFILE_DB_USER=profileapi
+PROFILE_DB_PASSWORD='qsmvIT53rKWv'
+
+# Unefarma
+UNEFARMA_USER=unefarma-prod
+UNEFARMA_PASSWORD='H2^&sq%ZxhYt'
+
+# Google Chat
+GOOGLE_CHAT_KEY=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI
+GOOGLE_CHAT_TOKEN=RwNm2AauCA4L6k66zfYpEGBqG4PZk-fb77dZC97bsjk
+
+AUTOLOGIN_HMAC_SECRET=zW297N6x3VnWHncqZ9As1NGjav2LqVaO0n0NJiyZLR4gHFStcPQ5+skGpZdglWVG
+
+GOOGLE_CHAT_SCOPE_MAPPING_TOKEN=FzAOFV7VgsXSrzMWldcIHMX8xKqILlkVLLHMKCPuFo0
+
+# FAR-735: rechazo de resources fuera de la lista del cliente (client_resource)
+CLIENT_RESOURCE_ENFORCE=true
+
+USER_SCOPE_ENFORCE=true
+
+FARMACLOUD_REFRESH_PASSWORD=f570e1e898e7a31c4b783eba8f00d9ccf1dd42e7e3a31da4
+== .env.dist ==
+# External docker network
+EXTERNAL_NET=farmapremium
+
+# User
+USER=yourname
+USER_ID=1000
+USER_NAME="Your Git Name"
+USER_EMAIL=name@domain.com
+
+# Oh my Zsh
+INSTALL_ZSH=1
+
+# Nginx
+HTTP_WEB_PORT=80
+HTTP_WEB_URL=localhost
+IDENTITY_PROVIDER_HOST=https://accountsbackend-dev.farmacloud.io
+
+# PHP Xdebug
+XDEBUG_CLIENT_PORT=9003
+XDEBUG_CLIENT_HOST=1
+XDEBUG_START_WITH_REQUEST=yes
+
+# External resources (entorno dev vía VPN/túnel; IP privada de la VPC)
+POSTGRES_IP=10.16.0.2
+REDIS_IP=10.16.0.2
+
+# IT-Manager (host dev; el token pídelo a infra / 1Password)
+IT_MANAGER_HOST=https://itmanager-dev.farmacloud.io
+IT_MANAGER_TOKEN=
+
+# DB (hosts/usuarios de dev; las PASSWORD pídelas a infra / 1Password — no se versionan)
+OAUTH_DB_HOST=pgsql:host=10.16.0.2;port=5432;dbname=oauth
+OAUTH_DB_USER=oauth
+OAUTH_DB_PASSWORD=
+PROFILE_DB_HOST=pgsql:host=10.16.0.2;port=5432;dbname=profile-api
+PROFILE_DB_USER=profileapi
+PROFILE_DB_PASSWORD=
+
+# Farmacloud
+# En local el cliente por defecto resuelto por dev.farmacloud.io es el marcado
+# is_default=true en la BD oauth: farmacloud-local. Debe coincidir con el que
+# /token usa al canjear el code, o el intercambio falla (invalid_grant).
+FARMACLOUD_USER=farmacloud-local
+FARMACLOUD_PASSWORD=abc123
+FARMACLOUD_MIGRATION_USER=farmacloud-migration
+FARMACLOUD_MIGRATION_PASSWORD=abc123
+FARMACLOUD_DASHBOARD=https://dev.farmacloud.io/
+
+# Fedefarma
+FEDEFARMA_USER=fedefarma-dev
+FEDEFARMA_PASSWORD=abc123
+
+# Unnefar
+UNNERFAR_USER=unnefar-dev
+UNNERFAR_PASSWORD=abc123
+
+# Unefarma
+UNEFARMA_USER=unefarma-dev
+UNEFARMA_PASSWORD=abc123
+
+# Iconika
+ICONIKA_USER=iconika-dev
+ICONIKA_PASSWORD=abc123
+
+# Nofarma
+NOFARMA_USER=nofarma-dev
+NOFARMA_PASSWORD=abc123
+
+# Autologin (FAR-746). Clave HMAC-SHA256 del enlace de autologin, la MISMA que en el gateway del
+# mismo entorno. Generar con `openssl rand -base64 48`;
+AUTOLOGIN_HMAC_SECRET=
+
+#Microservices (hosts dev)
+COREBACK_API=https://coreback-dev.farmacloud.io
+GATEWAY_API=https://gateway-dev.farmacloud.io
+
+# Google Chat (webhook de alertas de sesiones cruzadas; vacío = no notifica)
+GOOGLE_CHAT_KEY=
+GOOGLE_CHAT_TOKEN=
+# FAR-780: token del webhook del espacio de Google Chat del chequeo del mapeo de scopes de MCP
+# (la key es GOOGLE_CHAT_KEY; vacío = no notifica)
+GOOGLE_CHAT_SCOPE_MAPPING_TOKEN=
+
+# Google Cloud PubSub / BigQuery (estadísticas OAuth).
+# Ruta (relativa a la raíz del proyecto) al service-account JSON de GCP.
+# Si apunta a un fichero inexistente, el cliente BigQuery se desactiva (null) y
+# las estadísticas se omiten — útil en local sin credenciales GCP.
+PUB_SUB_KEY_FILE=
+== keys head ==
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEAmqXjaRWn+DraTWi95x5ZwuskbEl3J9xQg3QVbtWtskuyV55+
+jis8YuznlhMIq2efPBOppjiU6QGjmKZ7GVgPU0O+P3RMYOSEIfxJDIroTbMuC+Vc
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmqXjaRWn+DraTWi95x5Z
+wuskbEl3J9xQg3QVbtWtskuyV55+jis8YuznlhMIq2efPBOppjiU6QGjmKZ7GVgP
+== grep resource docs ==
+# Autorización silenciosa para Token Exchange (`/silent-authorize`)
+
+## Contexto
+
+FarmaCloud tiene varios clientes OAuth2 (una "puerta" por aplicación integrada) y un
+SSO que permite al usuario saltar de aplicación a aplicación sin volver a autenticarse.
+La sesión vive en el servidor (`$_SESSION['token']['access_token']`, persistida en Redis
+como `PHPREDIS_SESSION:<session_name>`).
+
+Cuando el usuario —que entró por la **puerta X**— pulsa el botón de la IA integrada en la
+topbar, se levanta el **BFF de la IA** (un cliente OAuth distinto, p.ej. `bff-lienzzo`).
+Ese BFF necesita un `subject_token` propio para hacer **Token Exchange** (RFC 8693) hacia
+un MCP.
+
+El problema: el token vivo en la sesión se emitió para la puerta X, con `aud = ["X"]`. El
+grant de Token Exchange exige `isAudience(client_id)` (ver
+`TokenExchangeGrant::respondToAccessTokenRequest`), así que el BFF **no puede** canjear el
+token de otra puerta. Necesita un token con `aud = ["bff-lienzzo"]`.
+
+## Solución
+
+Un endpoint nuevo, **`POST /silent-authorize`**, emite un `authorization_code` para el
+cliente del BFF reutilizando la sesión activa del usuario (identificada por su `jti`), **sin
+pedir credenciales otra vez** (SSO). El BFF canjea ese code (PKCE + su `client_secret`) por
+un token `aud = bff-lienzzo`, que ya es un `subject_token` válido para el Token Exchange.
+
+Principio: **cada cliente obtiene su propio token; el SSO solo evita el relogin, nunca se
+comparte ni se reutiliza el token de otra puerta.**
+
+### Por qué `jti` y no cookie
+
+La topbar llama por **XHR cross-site**, y en ese contexto la cookie de sesión de
+`farmacloud.io` no viaja (ver el comentario en `public/index.php`). Por eso la topbar
+dispone del `jti` del token de sesión para "ciertas peticiones", y es el `jti` —no la
+cookie— el que se usa aquí como prueba de la sesión activa.
+
+## Flujo completo
+
+```
+1. Usuario logado por la puerta X  → sesión de servidor con token aud=[X]
+2. Click en botón IA → topbar entrega el jti al BFF (lienzzo/bff/auth/start)
+3. BFF: genera state + code_verifier (server-side), deriva code_challenge=S256(verifier)
+4. BFF → POST /silent-authorize
+        Authorization: Bearer <jti>
+        { client_id=bff-lienzzo, redirect_uri, code_challenge, code_challenge_method=S256, state }
+   AS:
+     a. valida que bff-lienzzo tiene el grant token-exchange      (acotación)
+     b. resuelve jti → token de sesión; valida no-revocado/no-expirado
+     c. construye el User desde los identifiers del token (sin password)
+     d. completeAuthorizationRequest(bff-lienzzo, PKCE) → emite code
+        (finalizeScopes() inyecta automáticamente los scopes mcp:*)
+     e. persiste el code en una sesión nueva e independiente (no toca la sesión de X)
+     f. responde 200 { code, state }
+5. BFF → POST /access_token (grant_type=authorization_code, code, code_verifier, client_secret)
+        → token aud=[bff-lienzzo] con scopes mcp:*
+6. BFF → POST /access_token (grant_type=token-exchange, subject_token=<token paso 5>, resource=mcp-bi)
+        → token aud=[mcp-bi], down-scoped
+```
+
+## Contrato del endpoint
+
+### Petición
+
+```
+POST /silent-authorize
+Authorization: Bearer <jti>          # jti del token de sesión del usuario (no un JWT)
+Content-Type: application/x-www-form-urlencoded   (o query params)
+
+client_id=bff-lienzzo
+redirect_uri=https://lienzzo.example/bff/callback   # debe estar registrado en el cliente
+code_challenge=<base64url(S256(code_verifier))>
+code_challenge_method=S256
+state=<opaco, anti-CSRF del BFF>
+```
+
+| Parámetro | Obligatorio | Notas |
+|-----------|-------------|-------|
+| `Authorization: Bearer <jti>` | sí | `jti` del access token de la sesión activa. |
+| `client_id` | sí | Debe tener habilitado el grant `token-exchange`. |
+| `redirect_uri` | sí | Debe coincidir con un redirect URI registrado del cliente. |
+== specs list ==
+/tmp/ab/web/.agent-os:
+product
+specs
+standards
+
+/tmp/ab/web/.agent-os/product:
+decisions.md
+mission-lite.md
+tech-stack.md
+
+/tmp/ab/web/.agent-os/specs:
+2026-06-17-token-exchange-grant
+2026-06-21-resolve-identity-endpoint
+2026-06-26-session-ttl-collisions
+2026-07-16-resource-indicators-auth-code
+2026-07-17-default-resource-per-client
+2026-09-28-shared-orgs-claim
+2026-10-01-client-resource-validation
+
+/tmp/ab/web/.agent-os/specs/2026-06-17-token-exchange-grant:
+spec-lite.md
+spec.md
+sub-specs
+tasks.md
+
+/tmp/ab/web/.agent-os/specs/2026-06-17-token-exchange-grant/sub-specs:
+technical-spec.md
+tests.md
+
+/tmp/ab/web/.agent-os/specs/2026-06-21-resolve-identity-endpoint:
+plan.md
+
+/tmp/ab/web/.agent-os/specs/2026-06-26-session-ttl-collisions:
+spec-lite.md
+spec.md
+sub-specs
+tasks.md
+
+/tmp/ab/web/.agent-os/specs/2026-06-26-session-ttl-collisions/sub-specs:
+technical-spec.md
+tests.md
+
+/tmp/ab/web/.agent-os/specs/2026-07-16-resource-indicators-auth-code:
+spec-lite.md
+spec.md
+sub-specs
+tasks.md
+
+/tmp/ab/web/.agent-os/specs/2026-07-16-resource-indicators-auth-code/sub-specs:
+technical-spec.md
+tests.md
+
+/tmp/ab/web/.agent-os/specs/2026-07-17-default-resource-per-client:
+spec-lite.md
+spec.md
+sub-specs
+tasks.md
+
+/tmp/ab/web/.agent-os/specs/2026-07-17-default-resource-per-client/sub-specs:
+technical-spec.md
+== grep audience in src ==
+/tmp/ab/web/src/Api/Application/Service/IdentityAssembler.php:24: * (tokens de Token Exchange, cuyo `aud` es un resource). Las piezas específicas del
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingChecker.php:13: * Chequeo diario del mapeo scope de resource ↔ scopes de usuario (FAR-780).
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingChecker.php:28:        $scopes = $this->mapping->enabledResourceScopes();
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingChecker.php:33:                $open[] = ['resource' => $scope['resource'], 'scope' => $scope['scope']];
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingChecker.php:50:                    $unknown[] = ['resource' => $scope['resource'], 'scope' => $scope['scope'], 'user_scope' => $userScope];
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingAlert.php:52:                            'topLabel' => self::escape($row['resource'] . ' · ' . $row['scope']),
+/tmp/ab/web/src/Api/Application/Service/ScopeMappingAlert.php:69:                            'topLabel' => self::escape($row['resource']),
+/tmp/ab/web/src/Api/Application/Commands/OauthStatistics/EnqueueAccesStatisticHandler.php:35:        $clientId     = $command->token()->claims()->get(RegisteredClaims::AUDIENCE)[0];
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:17:use Lcobucci\JWT\Encoding\UnifyAudience;
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:52:    private array $additionalAudiences = [];
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:57:     * a un único `resource` (least-privilege real): `aud = [resource]`.
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:61:    private ?array $audienceOverride = null;
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:98:     * @param string[] $audiences
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:100:    public function setAdditionalAudiences(array $audiences): void
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:102:        $this->additionalAudiences = array_values($audiences);
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:106:     * @param string[] $audience
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:108:    public function setAudienceOverride(array $audience): void
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:110:        $this->audienceOverride = array_values($audience);
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:144:        // resource (Token Exchange) para least-privilege real.
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:145:        $audiences = null !== $this->audienceOverride
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:146:            ? $this->audienceOverride
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:147:            : [$this->getClient()->getIdentifier(), ...$this->additionalAudiences];
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:151:        // de segundo, lo que es no-RFC y rompe a cualquier Resource Server que valide el
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:153:        $builder = $this->jwtConfiguration->builder(new ChainedFormatter(new UnixTimestampDates(), new UnifyAudience()))
+/tmp/ab/web/src/Api/Domain/Entities/AccessTokenEntity.php:154:            ->permittedFor(...$audiences)
+/tmp/ab/web/src/Api/Domain/Service/TokenAudiencePolicy.php:22:final class TokenAudiencePolicy
+/tmp/ab/web/src/Api/Domain/Service/TokenAudiencePolicy.php:24:    public const API_AUDIENCE = 'farmacloud-api';
+/tmp/ab/web/src/Api/Domain/Service/TokenAudiencePolicy.php:33:    public static function additionalAudiences(array $scopeIdentifiers): array
+/tmp/ab/web/src/Api/Domain/Service/TokenAudiencePolicy.php:37:                return [self::API_AUDIENCE];
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:7:use Api\Domain\Exceptions\ClientResourceLookupFailed;
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:11: * Decide si un cliente puede pedir un token acotado a un `resource` (FAR-727).
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:13: * Es el punto ÚNICO de decisión: lo consultan tanto el Token Exchange como el camino de Resource
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:20: * Dos modos, controlados por configuración (`clientResourceEnforce`):
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:27:final class ClientResourcePolicy
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:29:    private const LOG_MESSAGE         = 'client_resource: resource fuera de la lista del cliente';
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:30:    private const LOG_MESSAGE_NO_LIST = 'client_resource: cliente sin lista';
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:31:    private const LOG_MESSAGE_FAILED  = 'client_resource: no se ha podido consultar la lista, se permite';
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:34:        private ClientResourceProvider $provider,
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:40:    public function allows(?string $clientIdentifier, string $resource, string $grant): bool
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:49:                'resource'  => $resource,
