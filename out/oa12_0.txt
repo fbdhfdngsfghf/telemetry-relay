@@ -1,0 +1,65 @@
+sh_len=2766
+COPY 1
+SET
+SET
+== auth state ==
+psql:/tmp/qa3.sql:4: ERROR:  column a.inherit_option does not exist
+LINE 1: select r.rolname, m.rolname, a.admin_option, a.inherit_optio...
+                                                     ^
+t|t
+== indexes ==
+access_code|access_code_created_at_idx|CREATE INDEX access_code_created_at_idx ON public.access_code USING btree (created_at)
+access_code|access_code_uuid_idx|CREATE UNIQUE INDEX access_code_uuid_idx ON public.access_code USING btree (uuid)
+access_token|access_token_access_token_hash_idx|CREATE INDEX access_token_access_token_hash_idx ON public.access_token USING btree (md5((access_token)::text))
+access_token|access_token_created_at_idx|CREATE INDEX access_token_created_at_idx ON public.access_token USING btree (created_at)
+access_token|access_token_jti_idx|CREATE UNIQUE INDEX access_token_jti_idx ON public.access_token USING btree (jti)
+access_token|access_token_refresh_token_idx|CREATE INDEX access_token_refresh_token_idx ON public.access_token USING hash (refresh_token)
+access_token|access_token_session_name_idx|CREATE INDEX access_token_session_name_idx ON public.access_token USING btree (session_name)
+access_token|access_token_su_parent_idx|CREATE INDEX access_token_su_parent_idx ON public.access_token USING btree (su_parent)
+access_token|access_token_uuid_idx|CREATE UNIQUE INDEX access_token_uuid_idx ON public.access_token USING btree (uuid)
+client|client_pkey|CREATE UNIQUE INDEX client_pkey ON public.client USING btree (uuid)
+client|identifier_uidx|CREATE UNIQUE INDEX identifier_uidx ON public.client USING btree (identifier)
+client|is_default_idx|CREATE INDEX is_default_idx ON public.client USING btree (is_default)
+session|session_pkey|CREATE UNIQUE INDEX session_pkey ON public.session USING btree (uuid)
+== reltuples ==
+access_code|19100652
+session|109157
+organizations_clients|392744
+access_token|67033952
+client|103
+== recent tokens ==
+dda88eda-3635-4b54-b3c5-5d7ab76f26c6|fedefarma-prod|["organizations-api-all","profile.admin","inpr3mium.farmapremium","fedefarma.areaprivada","fedefarma|2022-12-29 18:06:08|7d4d36e4-61e1-4432-9430-9c4e9f3c2410|e8bdc14a7af751a6e2d40fef3dc9b7ad338e94b2aee5fcbd8078b64eb52c8ca2f1b561e99def90a8||
+a5595b37-68a5-46b4-93cd-776f38a60f7e|farmacloud-prod|["organizations-api-all","profile.admin","farmaoffice.farmaoffice","fedefarma.areaprivada","fedefarm|2022-12-29 18:06:04|68b5d271-51e8-4598-986a-41b3cf956735|0f4eccd917615ca545da3efa4146c5d301a221aa649d13e77ff16142d875611397a266afc4eb9bc0||
+386b449d-f896-4aac-b218-f4e25353408e|areaprivada-prod|["organizations-api-all","profile.admin","inpr3mium.farmapremium","fedefarma.areaprivada","fedefarma|2022-12-29 18:06:03|d88a270f-d067-44b5-ad67-287a4c3d88f4|110c5c0df022b660b1d27615e4292a952bb0645bf2f214fe9f086125f74e79aa1d8b15eba48f6726||
+6d918ef5-bb53-4385-aa42-39db3c25ae50|areaprivada-prod|["organizations-api-all","profile.admin","inpr3mium.farmapremium","fedefarma.areaprivada","fedefarma|2022-12-29 18:06:02|5b995ba0-eb5c-4c11-a1b0-03b217b177a3|c9015ed387d047731f32daf788113df7958d75e012796662ca7a9636fe4f67ea8f00a96c03d2a00e||
+3bc4bfa7-63ed-40ed-8c05-f6750c4bbbd4|areaprivada-prod|["organizations-api-all","profile.admin","fedefarma.areaprivada","fedefarma.campus","fedefarma.bi","|2022-12-29 18:06:02|63833286-d9c0-4fb4-b20f-d4cd2c86f977|7b193264d6a80648a39b9326705f512529639ac136a2bf5628cac27d06fa8650bf2a648728101751||
+== recent codes ==
+5e1fd033-5ffe-40d4-8169-c482d7761666|areaprivada-prod|2023-03-02 14:03:20|68c3e34e-b8f7-494e-b9ac-03fb9a3351e7|
+94b903a5-e47c-4daa-ae84-d4f2d90d6277|areaprivada-prod|2023-03-02 14:03:18|68c3e34e-b8f7-494e-b9ac-03fb9a3351e7|
+f2fdf761-68c3-42aa-967b-c2f79638835d|farmacloud-prod|2023-03-02 14:02:41|5e85162e-08fb-4e7b-b7a2-78684d3eac0f|
+b12cdd48-4529-4e7c-ac46-ac911a6f0268|farmacloud-prod|2023-03-02 14:02:36|6f18ecdc-83ac-41b1-968f-285ce8efdea7|
+a96f0601-2c7b-44e1-af0a-25e91a9d9b76|fedefarma-prod|2023-03-02 14:02:00|9f11a634-26b3-4f54-8bc6-ea405bb95708|
+== client cpay/farmacloud.ar ==
+== clients for org of farmacloud ==
+appsmithfedefarma|Appsmith fedefarma|b766a9d4-629f-11ec-b94b-0242ac120006|
+dieteticacentral-pro|Dietetica Central|b766a9d4-629f-11ec-b94b-0242ac120006|https://www.dieteticacentral.com/integration/customer/loginPost
+fede-middleware-prod|Middleware Fedefarma|b766a9d4-629f-11ec-b94b-0242ac120006|
+shargo-prod|shargo-prod|b766a9d4-629f-11ec-b94b-0242ac120006|https://api-envia.fedefarma.com/farmacloud/code
+bi-prod|BI|b766a9d4-629f-11ec-b94b-0242ac120006|https://back.sferafarma.cloud/autologin/code/bi
+campus-fedefarma|campus-fedefarma|b766a9d4-629f-11ec-b94b-0242ac120006|https://campus.fedefarma.com/wp-json/farmacloud/code
+keapharm|keapharm|b766a9d4-629f-11ec-b94b-0242ac120006|
+transparencia-prod|transparencia-prod|b766a9d4-629f-11ec-b94b-0242ac120006|https://api.transparencia.fedefarma.com/api/v1/farmacloud/code
+actibios-prod|actibios-prod|fc89b3fd-f09f-455a-895a-19d4f28a592c|https://back.actibios.com/api/v1/farmacloud/code
+simulador-prod|Simulador fedefarma|b766a9d4-629f-11ec-b94b-0242ac120006|https://api.fedefarmaalacarta.com/farmacloud/code
+benecoop-pro|Beneficis fedefarma|b766a9d4-629f-11ec-b94b-0242ac120006|https://api-beneficiscooperatius.fedefarma.com/farmacloud/code
+planograma-prod|Planograma|b766a9d4-629f-11ec-b94b-0242ac120006|https://planograma.fedefarma.com/auth
+fede-gateway-prod|Fede Gateway|b766a9d4-629f-11ec-b94b-0242ac120006|https://fedefarma-gateway-pro.fedefarma.com/farmacloud/authorize
+mia-prod|mia-prod|b766a9d4-629f-11ec-b94b-0242ac120006|https://api.miafarma.ai/farmacloud/code
+appsmith-fedefarma|appSmith fedefarma autologin|b766a9d4-629f-11ec-b94b-0242ac120006|
+farmacloud-migration|Farmacloud Migration|b766a9d4-629f-11ec-b94b-0242ac120006|https://accountsbackend.farmacloud.io/migration
+padnexterafarma-prod|Pad Nexterafarma|b766a9d4-629f-11ec-b94b-0242ac120006|https://pad-gateway.nexterafarma.com/farmacloud/authorize
+radar-prod|Radar|b766a9d4-629f-11ec-b94b-0242ac120006|https://back-radar.fedefarma.com/api/v1/farmacloud/authorization/code
+f4rm40ff1c3-fede|Farmaoffice-Fede appSmith|b766a9d4-629f-11ec-b94b-0242ac120006|
+comco-prod|Comunicació Corporativa|b766a9d4-629f-11ec-b94b-0242ac120006|https://back-comco.fedefarma.com/authorization/code
+---RC=0
+
