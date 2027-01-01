@@ -1,0 +1,32 @@
+sh_len=1272
+== dns relk/redis ==
+relk -> 
+relk.c.farmacloud.internal -> 
+relk.fluentd-system.svc.cluster.local -> 
+redis.prod -> 
+redis.prod.c.farmacloud.internal -> 
+redis.c.farmacloud.internal -> 
+== consolidated view grep ==
+7601 /tmp/cv.json
+adminSettingsVisible
+== index version ==
+appVersion:{id:parseConfig('v1.26'),sha:parseConfig('b58303af03505684dc83ea98c8a161d834687af3'),releaseDate:parseConfig('2024-05-21T11:24:25+00:00')}
+static/js/1954.ea247d7f.chunk.js
+static/js/4994.568ef483.chunk.js
+static/js/5439.0fbc3832.chunk.js
+static/js/7270.2c20f35b.chunk.js
+static/js/7568.fc3c823c.chunk.js
+static/js/8236.2066267f.chunk.js
+static/js/9080.97a7b2d2.chunk.js
+static/js/9784.2a17ed01.chunk.js
+static/js/AppViewer.0e621427.chunk.js
+static/js/editor.601607a4.chunk.js
+static/js/global-search.10615054.chunk.js
+static/js/main.9e0004f8.js
+static/js/svg-icons.6020ac05.chunk.js
+== fetch viewer chunk & main ==
+av 200 6401
+main 200 7944718
+== grep endpoints in viewer ==
+== grep signup/super in main ==
+api/v1/applications/export/
