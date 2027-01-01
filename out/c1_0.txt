@@ -1,10 +1,44 @@
-sh_len=224
-IN=root HOST=fb79494be6d7 PWD=/app
-Fri Jan  1 02:04:14 UTC 2027
---- env keys
-HOSTNAME=fb79494be6d7
-LAGO_OAUTH_PROXY_URL=https://proxy.getlago.com
---- resolve redis
-search c.farmacloud.internal. google.internal.
-nameserver 127.0.0.11
-options ndots:0
+sh_len=947
+=== prod reachability from dev ===
+10.17.0.75:443 OPEN
+10.17.0.75:3000 OPEN
+10.17.0.75:80 OPEN
+10.17.0.10:3306 OPEN
+10.17.0.10:6379 OPEN
+10.17.0.13:80 OPEN
+10.64.6.7:80 OPEN
+10.17.0.35:10255 OPEN
+10.146.128.19:5432 closed
+10.146.128.6:5432 closed
+=== probe 10.17.0.75:443 ===
+HTTP/2 404 
+content-type: text/plain; charset=utf-8
+x-content-type-options: nosniff
+content-length: 19
+date: Fri, 01 Jan 2027 06:40:24 GMT
+
+404 page not found
+
+=== probe 10.17.0.75:3000 ===
+head: cannot open '/tmp/p75b.out' for reading: No such file or directory
+
+=== probe 10.64.6.7:80 ===
+HTTP/1.1 401 Unauthorized
+Date: Fri, 01 Jan 2027 06:40:30 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: PHPSESSID=tn496lmhv04ti0jf6eph0pvbi7; expires=Fri, 08-Jan-2027 06:40:30 GMT; Max-Age=604800; path=/; domain=6.7; secure; HttpOnly; SameSite=None
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+{"error":"access_denied","error_description":"The resource owner or authorization server denied the request.","hint":"Missing \"Authorization\" header","message":"The resource owner or authorization server denied the request."}
+=== probe 10.17.0.13:80 ===
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 5875
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html; charset=utf-8
+Etag: "tnifd64j7"
+Last-Modified: Mon, 26 Oct 2026 10:19:54 GMT
+X-Appsmith-Request-Id: a3325ab3-06d1-446a-8674-2ba2b79ed31b
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"/><title>Appsmith</title><style>#loader{position:fixed;le
