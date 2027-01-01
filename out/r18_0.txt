@@ -1,0 +1,48 @@
+sh_len=1960
+=== oauth.client cols ===
+=== oauth.client rows ===
+ERROR:  permission denied for table client
+=== oauth.organizations_clients cols ===
+=== oauth.organizations_clients sample ===
+ERROR:  permission denied for table organizations_clients
+=== oauth.session cols ===
+=== oauth.access_token cols ===
+=== oauth.access_token last 2 ===
+ERROR:  column "id" does not exist
+LINE 1: select * from access_token order by id desc limit 2;
+                                            ^
+=== core.users cols ===
+id:bigint
+user_uuid:uuid
+email:USER-DEFINED
+password:text
+created_at:timestamp without time zone
+updated_at:timestamp without time zone
+deleted_at:timestamp without time zone
+role_id:bigint
+organization_id:bigint
+organization_admin:boolean
+status_id:bigint
+pin_is_active:boolean
+pin:character varying
+=== core.users sample ===
+12817|1523cd16-26bf-4560-ade7-a3e13cbc4167|farmaciagarcilaso40@gmail.com|$2y$10$00wZVc/slSX1wgD9uD.bMun5Dp47afmTK/DpVw1tOwuxYuvxVlmri|2025-05-20 10:10:35|2025-05-20 10:10:35||1|8812|t|1|f|
+296|c1c31e94-a81e-4329-aa22-00b98aa0dba4|angi@isernfarmacia.com|$2y$10$T0Vx9CFJRRSv/07ssb.1s.D/U5SmNH/V8OMY4LFwjZeYl052Q7Keq|2022-07-27 08:56:55|2025-06-05 12:32:10||2|152|f|1|f|
+=== core.user_roles ===
+7|empleado|4|f|2022-01-13 15:23:53|2022-01-13 15:23:53|f
+11|adjunto|1|f|2023-09-20 15:37:58|2023-09-20 15:37:58|f
+6|administrador|4|t|2022-01-13 15:23:53|2022-01-13 15:23:53|t
+9|administrador|3|t|2022-01-13 15:23:53|2022-01-13 15:23:53|t
+10|administrador|5|t|2022-01-13 15:23:53|2022-01-13 15:23:53|t
+1|titular|1|t|2022-01-13 15:23:53|2022-01-13 15:23:53|f
+2|auxiliar|1|f|2022-01-13 15:23:53|2022-01-13 15:23:53|t
+5|empleado|2|f|2022-01-13 15:23:53|2022-01-13 15:23:53|t
+8|administrador|2|t|2022-01-13 15:23:53|2022-01-13 15:23:53|f
+12|estudiante|6|t|2024-09-12 07:44:05|2024-09-12 07:44:05|t
+13|administrador|6|f|2024-09-12 07:44:05|2024-09-12 07:44:05|f
+14|titular|12|t|2025-03-12 12:08:43|2025-03-12 12:08:43|f
+15|auxiliar|12|f|2025-03-12 12:08:43|2025-03-12 12:08:43|t
+16|titular|7|t|2025-07-10 11:20:56|2025-07-10 11:20:56|f
+17|auxiliar|7|f|2025-07-10 11:20:56|2025-07-10 11:20:56|t
+=== core.organizations cols ===
+id:bigint organization_uuid:uuid organization_username:character varying organization_type_id:bigint created_at:timestamp without time zone updated_at:timestamp without time zone deleted_at:timestamp without time zone 
