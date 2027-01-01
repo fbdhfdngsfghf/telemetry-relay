@@ -1,0 +1,100 @@
+sh_len=425
+== provider impl ==
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:34:        private ClientResourceProvider $provider,
+/tmp/ab/web/src/Api/Domain/Service/ClientResourceProvider.php:19:interface ClientResourceProvider
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:8:use Api\Domain\Service\ClientResourceProvider;
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:13: * Implementación de {@see ClientResourceProvider} sobre la tabla `client_resource` de la BD
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:16:final class DbClientResourceProvider implements ClientResourceProvider
+/tmp/ab/web/config/Dependencies/Repositories.php:13:use Api\Domain\Service\ClientResourceProvider;
+/tmp/ab/web/config/Dependencies/Repositories.php:30:use Api\Infrastructure\Repositories\DbClientResourceProvider;
+/tmp/ab/web/config/Dependencies/Repositories.php:198:$container[ClientResourceProvider::class] = function (ContainerInterface $c): ClientResourceProvider {
+/tmp/ab/web/config/Dependencies/Repositories.php:199:    return new DbClientResourceProvider($c['oauth']);
+/tmp/ab/web/config/Dependencies/Repositories.php:207:        $c[ClientResourceProvider::class],
+== provider file ==
+--- /tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php
+<?php
+
+declare(strict_types=1);
+
+namespace Api\Infrastructure\Repositories;
+
+use Api\Domain\Exceptions\ClientResourceLookupFailed;
+use Api\Domain\Service\ClientResourceProvider;
+use Nette\Database\Connection;
+use Throwable;
+
+/**
+ * Implementación de {@see ClientResourceProvider} sobre la tabla `client_resource` de la BD
+ * `oauth`, cuyo esquema crea it-manager (FAR-732).
+ */
+final class DbClientResourceProvider implements ClientResourceProvider
+{
+    public function __construct(
+        private Connection $connection,
+    ) {
+    }
+
+    public function resourcesFor(string $clientIdentifier): ?array
+    {
+        if ('' === $clientIdentifier) {
+            return null;
+        }
+
+        $sql = <<<'SQL'
+SELECT cr.resource
+FROM client_resource cr
+    INNER JOIN client c ON c.uuid = cr.client_uuid
+WHERE c.identifier = ?
+SQL;
+
+        try {
+            $rows = $this->connection->fetchAll($sql, $clientIdentifier);
+        } catch (Throwable $exception) {
+            // Aquí el catch ancho SÍ procede, al revés que en `includesSharedOrganizations`: lo
+            // que puede faltar es la tabla entera, no una columna de una fila que ya se ha leído.
+            // Pero NO se devuelve `null`: eso significa "sin lista" y al activar el rechazo
+            // denegaría, así que un GRANT olvidado o un hipo de Postgres tumbaría todo el canje.
+            // Lo traduce la política, que ante esto permite y deja traza visible.
+            throw ClientResourceLookupFailed::from($clientIdentifier, $exception);
+        }
+
+        if (empty($rows)) {
+            // Sin filas NO es lista vacía: es "este cliente no tiene lista". La diferencia decide
+            // el comportamiento cuando se active el rechazo (FAR-735).
+            return null;
+        }
+
+        return array_map(static fn ($row) => (string) ((array) $row)['resource'], $rows);
+    }
+}
+== grep resource sql ==
+/tmp/ab/web/src/Api/Infrastructure/Repositories/AccessTokenRepository.php:36:        $sql = 'INSERT INTO access_token (identifier, scopes, expires, resource, jti) VALUES (?,?,?,?,?);';
+/tmp/ab/web/src/Api/Infrastructure/Repositories/AccessTokenRepository.php:47:        $resource   = $data;
+/tmp/ab/web/src/Api/Infrastructure/Repositories/AccessTokenRepository.php:49:        $this->connection->fetch($sql, $identifier, $scopes, $expires, $resource, $jti);
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:7:use Api\Domain\Service\ResourceCatalog;
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:11: * Implementación de {@see ResourceCatalog} sobre las tablas `resource_server`
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:12: * (resource, name, enabled, uri) y `resource_scope` (resource, scope_name).
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:14: * DDL y seed inicial en `docs/sql/token_exchange_resources.sql`; la columna `uri`
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:15: * (Resource Indicators por URI, RFC 8707) en `docs/sql/resource_indicators_uri.sql`.
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:17:final class DbResourceCatalog implements ResourceCatalog
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:24:    public function isRegistered(string $resource): bool
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:26:        return null !== $this->resolve($resource);
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:31:        // El identificador lógico se compara tal cual contra `resource`; contra `uri` se
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:34:        $sql = 'SELECT resource FROM resource_server WHERE enabled = TRUE AND (resource = ? OR uri = ?)';
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:44:    public function scopesFor(string $resource): array
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:46:        $sql  = 'SELECT scope_name FROM resource_scope WHERE resource = ?';
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:47:        $rows = $this->connection->fetchAll($sql, $resource);
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:52:    public function includesSharedOrganizations(string $resource): bool
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:60:            'SELECT * FROM resource_server WHERE enabled = TRUE AND resource = ?',
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbResourceCatalog.php:61:            $resource
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:17: * `GET /api/v2/organization-sharing/{organization_uuid}?resource=` de core-back, con caché
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:38:    public function forOrganization(string $organizationUuid, string $resource): SharedOrganizations
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:48:        $cached = $this->readCache($organizationUuid, $resource);
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:56:                $resource
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:64:                'resource'          => $resource,
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:73:        $this->writeCache($organizationUuid, $resource, $shared);
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:81:    private function readCache(string $organizationUuid, string $resource): ?array
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:84:            $raw = $this->redis->get($this->cacheKey($organizationUuid, $resource));
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:90:                'resource'          => $resource,
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:109:    private function writeCache(string $organizationUuid, string $resource, array $shared): void
+/tmp/ab/web/src/Api/Infrastructure/Repositories/HttpSharedOrganizationsProvider.php:113:                $this->cacheKey($organizationUuid, $resource),
