@@ -1,0 +1,107 @@
+sh_len=2679
+== oauth:jti tokens
+count=72
+AUD=mcp-productcloud SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798770092 IAT=1798741292 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDIxMjciLCJyZXBvZmFy KEYTTL=453 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798791604 IAT=1798762804 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA0MDQiLCJmYXJtYW9m KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798771645 IAT=1798768045 SUB= KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-fede-nap SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fedeconsult-prod SCOPE= EXP=1798772334 IAT=1798768734 SUB= KEYTTL=175 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-farmapolis SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=vadefarma-ap SCOPE= EXP=1798772165 IAT=1798768565 SUB= KEYTTL=6 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798790061 IAT=1798761261 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDI2OTQiLCJuZXh0ZXJh KEYTTL=362 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798771214 IAT=1798767614 SUB= KEYTTL=346 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797934 IAT=1798769134 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=575 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=actibios-prod SCOPE= EXP=1798796589 IAT=1798767789 SUB=eyJpZGVudGlmaWVycyI6eyJ2YWRlZmFybWEiOiJDMjA1MDIwIiwiY29mYW5v KEYTTL=468 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=actibios-prod SCOPE= EXP=1798744226 IAT=1798715426 SUB=eyJpZGVudGlmaWVycyI6eyJhY3RpYmlvcyI6IkNBMjQ0NjMiLCJub2Zhcm1h KEYTTL=171 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798772254 IAT=1798768654 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=96 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=insfera-personal-prod SCOPE= EXP=1798772485 IAT=1798768885 SUB= KEYTTL=327 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-bi SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=actibios-prod SCOPE= EXP=1798771763 IAT=1798768163 SUB= KEYTTL=446 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798763107 IAT=1798734307 SUB=eyJpZGVudGlmaWVycyI6eyJmYXJtYW9mZmljZSI6IjkyOCIsImZlZGVmYXJt KEYTTL=496 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797717 IAT=1798768917 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=358 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mia-rutines SCOPE= EXP=1798797642 IAT=1798768842 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjQzMjkiLCJmYXJtYW9m KEYTTL=283 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797382 IAT=1798768582 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=23 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798772505 IAT=1798768905 SUB= KEYTTL=346 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=vadefarma-ap SCOPE= EXP=1798795266 IAT=1798766466 SUB=eyJpZGVudGlmaWVycyI6eyJhY3RpYmlvcyI6IkNBMDM3MjEiLCJ1bmVmYXJt KEYTTL=351 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=vadefarma-ap SCOPE= EXP=1798781472 IAT=1798752672 SUB=eyJpZGVudGlmaWVycyI6eyJ1bmVmYXJtYSI6IkMyODg3NTciLCJ2YWRlZmFy KEYTTL=287 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798772256 IAT=1798768656 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=97 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-farmapolis SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798795806 IAT=1798767006 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA2OTkiLCJmYXJtYW9m KEYTTL=403 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797822 IAT=1798769022 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=463 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797607 IAT=1798768807 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=248 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-middleware-prod SCOPE= EXP=1798772404 IAT=1798768804 SUB= KEYTTL=245 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797606 IAT=1798768806 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA3ODIiLCJmYXJtYW9m KEYTTL=247 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-bi SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798772258 IAT=1798768658 SUB= KEYTTL=99 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-productcloud SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=farmacloud-prod SCOPE= EXP=1798772255 IAT=1798768655 SUB= KEYTTL=96 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=transparencia-prod SCOPE= EXP=1798731743 IAT=1798702943 SUB=eyJpZGVudGlmaWVycyI6eyJmYXJtYW9mZmljZSI6IjEwOTkiLCJyZXBvZmFy KEYTTL=139 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=farmacloud-prod SCOPE= EXP=1798795406 IAT=1798766606 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTOTA3OTkiLCJtZW50b3Jh KEYTTL=473 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-fede-exodus SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-insfera-equip SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-nextera SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798771741 IAT=1798768141 SUB= KEYTTL=372 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=farmacloud-prod SCOPE= EXP=1798797394 IAT=1798768594 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTODUyNTkiLCJpbnByM21p KEYTTL=35 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798769660 IAT=1798766060 SUB= KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798773108 IAT=1798744308 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDE0NDEiLCJyZXBvZmFy KEYTTL=164 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798772257 IAT=1798768657 SUB= KEYTTL=99 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797613 IAT=1798768813 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDE5NjUiLCJyZXBvZmFy KEYTTL=254 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=sferamyhealth-prod SCOPE= EXP=1798772400 IAT=1798768800 SUB= KEYTTL=242 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798766379 IAT=1798737579 SUB=eyJpZGVudGlmaWVycyI6eyJmYXJtYW9mZmljZSI6IjkxNiIsInJlcG9mYXJt KEYTTL=136 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798770615 IAT=1798767015 SUB= KEYTTL=258 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798797682 IAT=1798768882 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=323 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=lienzzo-prod SCOPE= EXP=1798772503 IAT=1798768903 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=344 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=vadefarma-ap SCOPE= EXP=1798793747 IAT=1798764947 SUB=eyJpZGVudGlmaWVycyI6eyJ2YWRlZmFybWEiOiJDMjIyODE3IiwidW5lZmFy KEYTTL=445 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798790065 IAT=1798761265 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNzI4MTkiLCJyZXBvZmFy KEYTTL=43 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797501 IAT=1798768701 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjM2NjkiLCJyZXBvZmFy KEYTTL=142 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=radar-prod SCOPE= EXP=1798478845 IAT=1798450045 SUB=eyJpZGVudGlmaWVycyI6eyJmYXJtYW9mZmljZSI6IjEwOTkiLCJyZXBvZmFy KEYTTL=135 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798796751 IAT=1798767951 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA1NzAiLCJyZXBvZmFy KEYTTL=4 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=actibios-prod SCOPE= EXP=1798797538 IAT=1798768738 SUB=eyJpZGVudGlmaWVycyI6eyJhY3RpYmlvcyI6IkNBMjQ0NjMiLCJub2Zhcm1h KEYTTL=179 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798776162 IAT=1798747362 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDAyNTMiLCJmYXJtYW9m KEYTTL=521 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-nextera SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-fede-exodus SCOPE= EXP=1798769557 IAT=1798768657 SUB=eyJpZGVudGlmaWVycyI6eyJpY29uaWthIjoiUzAwNjc1IiwiZmVkZWZhcm1h KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-fede-nap SCOPE= EXP=1798769804 IAT=1798768904 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDA5MTIiLCJmYXJtYW9m KEYTTL=345 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798772257 IAT=1798768657 SUB= KEYTTL=98 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=mcp-bi SCOPE= EXP=1798769143 IAT=1798768843 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTNjQzMjkiLCJmYXJtYW9m KEYTTL=284 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=actibios-prod SCOPE= EXP=1798771390 IAT=1798767790 SUB= KEYTTL=179 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=vadefarma-ap SCOPE= EXP=1798797364 IAT=1798768564 SUB=eyJpZGVudGlmaWVycyI6eyJ1bmVmYXJtYSI6IkMyMDA5NTIiLCJhY3RpYmlv KEYTTL=5 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fedeconsult-prod SCOPE= EXP=1798772693 IAT=1798769093 SUB= KEYTTL=535 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fede-gateway-prod SCOPE= EXP=1798769150 IAT=1798765550 SUB= KEYTTL=329 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798795225 IAT=1798766425 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTMDE0MTkiLCJmYXJtYW9m KEYTTL=278 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=farmacloud-prod SCOPE= EXP=1798127919 IAT=1798099119 SUB=eyJpZGVudGlmaWVycyI6eyJmZWRlZmFybWEiOiJTODUyNTkiLCJpbnByM21p KEYTTL=52 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=farmapremium-prod SCOPE= EXP=1798772673 IAT=1798769073 SUB= KEYTTL=514 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=ap-pro SCOPE= EXP=1798797615 IAT=1798768815 SUB=eyJpZGVudGlmaWVycyI6eyJyZXBvZmFybWEiOiJSMDAwMjU4OSIsImZlZGVm KEYTTL=256 RT= KEYS=["access_token", "session_name", "su_parent"]
+AUD=fedeconsult-prod SCOPE= EXP=1798772333 IAT=1798768733 SUB= KEYTTL=174 RT= KEYS=["access_token", "session_name", "su_parent"]
+== generated token
+len=869 ttl=3066
+PAYLOAD={"aud":"farmacloud-prod","jti":"594e52a7ecb2e7baf3fc19039f66b2ba4d64037e97200c5034395e4279e0e3951c0536c1ca56e3ae","iat":1798768655,"nbf":1798768655,"exp":1798772255,"sub":"","scopes":["organizations-api-all"],"organization_uuid":"ec0b9360-aa4e-45eb-b24d-5f9ee1e641fb","iss":"https://accountsbackend.farmacloud.io"}
+HDR={"typ":"JWT","alg":"RS256","kid":"2b4s13sxpcO0CH01U35FAAQ7d3NqaiJSaSnFhsnJTZo"}
+== route-marketplace app urls
+mk keys=9
+URLS=[]
+==== KUBELET
+10.17.0.4 -> 200 60398
+10.17.0.35 -> 200 160800
+10.17.0.97 -> 200 216411
+10.17.0.98 -> 200 180323
+10.17.0.99 -> 200 151952
+10.17.0.100 -> 200 160729
+10.17.0.102 -> 200 144893
+10.17.0.113 -> 200 128306
+10.17.0.115 -> 200 158887
+10.17.0.119 -> 200 153217
+==== DNS guesses
+mcp.prod => NX
+mcp-prod.prod => NX
+mcp-farmapolis.prod => NX
+mcp-productcloud.prod => NX
+productcloud.prod => NX
+coreback.prod => NX
+coreback-api.prod => NX
+marketplaceapi.prod => NX
+marketplace-api.prod => NX
+profileapi.prod => NX
+billing.prod => NX
+billing-api.prod => NX
+appsmith.prod => NX
