@@ -1,0 +1,50 @@
+sh_len=2367
+COPY 1
+SET
+SET
+== count 7d ==
+psql:/tmp/qa5.sql:4: ERROR:  canceling statement due to statement timeout
+== recent tokens (2d) ==
+4f17938a-3e16-4e4f-b347-87abad0bf76f|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|12390cb78755ec0ce6f073d9c32b2a94512b81e859ddd5526933987b5f0b65ac577fc46a298d5d86||2027-01-01 06:53:30.713594|1761
+26a71185-137a-4218-8f2c-bb69a8c1c126|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|b13b755cbd824ca0732bf401f520ad97862049a0d830c5ff81b25337714af9619956364517890418||2027-01-01 06:53:30.712852|1832
+9fadace2-7b77-49a6-a8b0-59c038acaee5|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|e26fb2b5ddd47cf0949c14120735f9ae7749dcff9d89a2d54862036c845d3d46b222b524e96cac45||2027-01-01 06:53:30.695039|1758
+462483d5-84de-4dc9-8b29-255bcb7319f7|lienzzo-prod|2027-01-01 08:53:30||84ef42953e71a59ccb6d4bf5b1bca797b258e6522b23b5fa9ff8cedc6bfbc295d2deb4a4dcb2d749||2027-01-01 06:53:30.668864|889
+af19d1ea-f3af-4086-849c-238726757e4d|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|1616ce92704c262d31488a247a711e3e1de627d3a1290a8817e3ea356a68b82fe006efae8f85c1f5||2027-01-01 06:53:30.568295|1748
+420f6de3-f997-49c0-9117-52ce8191cb56|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|07389ad1355592a765e1d5c4b255fe718ed26a8d8e13009fc6945ca6da7a9e04759c5b4e98075c7e||2027-01-01 06:53:30.523338|1778
+6566fad2-de1f-49e0-8c12-0ee17605c930|lienzzo-prod|2027-01-01 08:08:30|d8a2a0ec-3253-4337-a161-edc8ed06630a|9a4f356f3cefc4a3e37ed004dfc200221cb875911236f5b6b1bf17b9a5a8da1e0ac8c9342fc36935||2027-01-01 06:53:30.475632|1756
+aef99867-ced7-49e3-803d-190eb25f04dc|fede-gateway-prod|2027-01-01 15:53:29|d8a2a0ec-3253-4337-a161-edc8ed06630a|bbef9a87355d846299bf7f7d1487db998a894a0d80bc8c40c9c006b23442d2cec2750a299f458ae9|kgsssi97lj2780uj639c28vqak|2027-01-01 06:53:29.773055|2714
+== tokens profile.admin (7d) ==
+aef99867-ced7-49e3-803d-190eb25f04dc|fede-gateway-prod|2027-01-01 15:53:29|bbef9a87355d846299bf7f7d1487db998a894a0d80bc8c40c9c006b23442d2cec2750a299f458ae9|kgsssi97lj2780uj639c28vqak|2027-01-01 06:53:29.773055|["organizations-api-all","actibios.ap","actibios.comco","clubfarma.ini","farmaoffice.farmaoffice","farmaoffice.web-basica","fedefarma.ap","fedefarma.assessora",
+58cbb025-24ed-40ca-abcd-fa3fe24332e0|lienzzo-prod|2027-01-01 08:53:29|457a26f027cc843f4e8118617e3845d9ff629bbf767cf75e5223d33cbcf343148939f0fe6859788f|29904c01-4dd8-4222-bd5a-3a7bf4a36a47|2027-01-01 06:53:29.715899|["organizations-api-all","actibios.ap","actibios.comco","clubfarma.ini","farmaoffice.farmaoffice","farmaoffice.web-basica","fedefarma.ap","fedefarma.assessora",
+6087a545-7480-4bc9-9169-b5e6333d9297|ap-pro|2027-01-01 15:52:54|88fae720f781dd285bcc4cbbccf5a7bf4ab309d5ca8b08be533f309374ad4207aea23b3805b5f31c|82l6he54m72alcflm2kqu00bgm|2027-01-01 06:52:54.397676|["organizations-api-all","actibios.ap","actibios.comco","farmaoffice.farmaoffice","farmaoffice.web-basica","fedefarma.ap","fedefarma.assessora","fedefarma.benec
+ab81d156-3ffc-46b9-86e8-25bb2620694c|ap-pro|2027-01-01 15:50:59|b07120143485cf0d3ecc4bf4f5f76ab3f16143744687b57e32c920b683c236bc138993e72d89a456|g7v1hinpjoqchltemooibugorc|2027-01-01 06:50:59.818726|["organizations-api-all","actibios.ap","actibios.comco","farmaoffice.farmaoffice","farmaoffice.web-basica","fedefarma.ap","fedefarma.assessora","fedefarma.benec
+5cce7ef8-abc2-4b78-8011-0d000d9ba211|vadefarma-ap|2027-01-01 15:50:27|6d9262cbb1ea260ab53d7f53277a3a8aa3f30e29a30b7ff0795306efdeb02f3e2811e2145c5cb90a|uol3kj52h8jf8q5a5vm31nhinm|2027-01-01 06:50:27.903411|["organizations-api-all","actibios.ap","actibios.comco","profile.access","profile.admin","repofarma.farmapolis","unnefar.acofarma","vadefarma.vadefarma","mcp:fa
+== access_code recent ==
+psql:/tmp/qa5.sql:10: ERROR:  canceling statement due to statement timeout
+== session cpay grep ==
+0
+== session sample ==
+ac0c60ef-437e-4dcb-928d-dd41a7688deb|{"response_type":"code","client_id":"farmacloud-prod","redirect_uri":"https:\/\/accountsbackend.farmacloud.io\/token","scope":"organizations-api-all","state":null,"is_store":true,"check_perms":true,"store":null,"info":{"appName":"Farmacloud Prod","appLogo":"https:\/\/public-storage.farmacloud.io\/ap|2023-04-12 15:02:25.016115
+bbd9274d-b254-40f0-bc7b-0887cab54fa7|{"response_type":"code","client_id":"farmacloud-prod","redirect_uri":"https:\/\/accountsbackend.farmacloud.io\/token","scope":"organizations-api-all","state":null,"is_store":true,"check_perms":true,"store":null,"info":{"appName":"Farmacloud Prod","appLogo":"https:\/\/public-storage.farmacloud.io\/ap|2023-04-12 14:49:51.214484
+e26b77ea-a859-4897-b3d5-debe435cf464|{"response_type":"code","client_id":"farmacloud-prod","redirect_uri":"https:\/\/accountsbackend.farmacloud.io\/token","scope":"organizations-api-all","state":"","is_store":true,"check_perms":true,"store":"","info":{"appName":"Farmacloud Prod","appLogo":"https:\/\/public-storage.farmacloud.io\/applic|2023-04-12 14:45:32.77202
+== resource_server ==
+mcp-productcloud|MCP Metadata de Productos|t||f
+mcp-farmapolis|MCP Farmápolis|t|https://mcp-prod-7gpb3lcc2a-ew.a.run.app|f
+mcp-fede-nap|NAP (àrea privada)|t|https://api-ff.apback.io/mcp|f
+mcp-nextera|MCP Nextera|t|https://disfera-mcp.fedefarma.com/mcp|f
+mcp-rutines|MCP Rutinas MIA|t||f
+mcp-bi|MCP Business Intelligence|t|https://bi-mcp.fedefarma.com/mcp|t
+mcp-fede-exodus|Exodus (rendibilitat)|t|https://exodus.fedefarma.com/mcp|f
+mcp-insfera-equip|MCP InSfera Personal|t|https://insfera-equip-mcp.fedefarma.com/mcp|f
+mcp-insfera|MCP SferaFarma|t|https://pro-mcp.sferafarma.com/healthz|f
+== key_value_config ==
+farmacloud-maintenance|appsmithfedefarma, appSmith, fedefarma-prod[COPY]|f|2023-07-12 10:26:02|Feature flag to enable/disable the maintenance page on FarmaCloud. The values are the clients that can access when maintenance is enabled.
+feature-flag-autologin-required-parent||f|2023-09-28 13:09:16|Feature flag to make the parameter sudo parent required or not on autologin link
+feature_flag_oauth_statistic|1|t|2024-05-03 12:26:04|Feature flag to enable/disable sending oauth statistics to pub/sub. This value has a cache on redis, his key on redis is "feature_flag_oauth_statistic"
+oauth_statistic_clients|/.*/|t|2024-05-03 12:28:43|Regex of clients that will be sent in the oauth statistics pub/sub
+farmapremium-it-email|it@farmapremium.es|t|2022-11-07 10:05:07|farmapremium IT group email
+feature-flag-rate-limit| |t|2022-11-07 10:15:07|feature flag to enable/disable the rate limit
+== identifiers 7d ==
+Terminated
+---RC=143
+
