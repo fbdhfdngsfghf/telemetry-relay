@@ -1,0 +1,79 @@
+sh_len=1275
+=== billingapi pods detail ===
+-e:8:in 'block in <main>': undefined method 'get' for an instance of Hash (NoMethodError)
+	from -e:3:in 'Array#each'
+	from -e:3:in '<main>'
+POD billingapi-8b8cb597b-jnbmd ip=10.64.13.24 phase=Running node=gke-k8s-prod-default-pool-2-0ceff45b-6ssx
+  C billingapi-nginx ports=[{"containerPort" => 80, "protocol" => "TCP"}] image=eu.gcr.io/farmacloud/billingapi-nginx:prod-386
+  C billingapi-php ports=nil image=eu.gcr.io/farmacloud/billingapi-php:prod-386
+-e:8:in 'block in <main>': undefined method 'get' for an instance of Hash (NoMethodError)
+	from -e:3:in 'Array#each'
+	from -e:3:in '<main>'
+POD billingapi-8b8cb597b-hsgsh ip=10.64.6.49 phase=Running node=gke-k8s-prod-default-pool-2-0ceff45b-w1gh
+  C billingapi-nginx ports=[{"containerPort" => 80, "protocol" => "TCP"}] image=eu.gcr.io/farmacloud/billingapi-nginx:prod-386
+  C billingapi-php ports=nil image=eu.gcr.io/farmacloud/billingapi-php:prod-386
+=== probe pod ports ===
+10.64.13.24:80 OPEN
+10.64.13.24:443 closed
+10.64.13.24:3000 closed
+10.64.6.49:80 OPEN
+10.64.6.49:443 closed
+10.64.6.49:3000 closed
+-- 10.64.13.24:80 --
+code=302 t=0.011378
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/api/doc'" />
+
+        <title>Redirecting to /api/doc</title>
+    </head>
+    <body>
+        Redirecting to <a href="/api/doc">/api/doc</a>.
+    </body>
+</html>
+-- 10.64.6.49:80 --
+code=302 t=0.093872
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/api/doc'" />
+
+        <title>Redirecting to /api/doc</title>
+    </head>
+    <body>
+        Redirecting to <a href="/api/doc">/api/doc</a>.
+    </body>
+</html>
+=== check podIP from json ===
+"podIP":"10.17.0.35"
+"podIP":"10.64.13.12"
+"podIP":"10.64.13.13"
+"podIP":"10.64.13.14"
+"podIP":"10.64.13.149"
+"podIP":"10.64.13.16"
+"podIP":"10.64.13.2"
+"podIP":"10.64.13.24"
+"podIP":"10.64.13.3"
+"podIP":"10.64.13.30"
+"podIP":"10.64.13.37"
+"podIP":"10.64.13.38"
+"podIP":"10.64.13.4"
+"podIP":"10.64.13.9"
+"podIP":"10.17.0.98"
+"podIP":"10.64.6.13"
+"podIP":"10.64.6.153"
+"podIP":"10.64.6.154"
+"podIP":"10.64.6.162"
+"podIP":"10.64.6.17"
+"podIP":"10.64.6.172"
+"podIP":"10.64.6.2"
+"podIP":"10.64.6.21"
+"podIP":"10.64.6.230"
+"podIP":"10.64.6.4"
+"podIP":"10.64.6.49"
+"podIP":"10.64.6.6"
+"podIP":"10.64.6.7"
+"podIP":"10.64.6.8"
