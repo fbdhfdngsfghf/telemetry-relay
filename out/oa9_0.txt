@@ -1,0 +1,31 @@
+sh_len=1210
+ current_user |                                                   version                                                    
+--------------+--------------------------------------------------------------------------------------------------------------
+ lago         | PostgreSQL 15.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 11.2.1_git20220219) 11.2.1 20220219, 64-bit
+(1 row)
+
+ usesuper 
+----------
+ t
+(1 row)
+
+COPY 1
+                            pg_read_file                            
+--------------------------------------------------------------------
+ uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)+
+ 7a6417c63009                                                      +
+ ---                                                               +
+ PG_OPEN                                                           +
+ CORE_OPEN                                                         +
+ /usr/local/bin/psql                                               +
+ 
+(1 row)
+
+=== port 8080 ===
+code=200 size=1268
+<!doctype html><html lang="en"><head><base href="/"/><meta charset="UTF-8"/><meta name="viewport" content="minimum-scale=1,initial-scale=1,width=device-width"/><meta http-equiv="X-UA-Compatible" content="ie=edge"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/><link href="https
+code2=200 size=1268
+<!doctype html><html lang="en"><head><base href="/"/><meta charset="UTF-8"/><meta name="viewport" content="minimum-scale=1,initial-scale=1,width=device-width"/><meta http-equiv="X-UA-Compatible" content="ie=edge"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link href="https://fonts.goo
+=== port 3000 ===
+code=000 size=0
+head: cannot open '/tmp/p3000.out' for reading: No such file or directory
