@@ -1,0 +1,2 @@
+rm -f /tmp/arxz.sh /tmp/dns.rb /tmp/r3.rb /tmp/r4.rb /tmp/r5.rb /tmp/r6.rb /tmp/r7.rb /tmp/main.js /tmp/av.js /tmp/idx.html /tmp/a80.html /tmp/a443.html /tmp/a443b.html /tmp/cv.json /tmp/p.out /tmp/e.json /tmp/h1 /tmp/h2 /tmp/b1 /tmp/b2 /tmp/c.out /tmp/c2019.txt /tmp/quick/Marshal.4.8/name-.gemspec
+echo "cleaned"; ls /tmp | head -30; echo; curl -s -m 8 -o /dev/null -w "appsmith health %{http_code}\n" http://10.17.0.13/api/v1/health
