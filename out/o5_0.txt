@@ -1,0 +1,175 @@
+sh_len=1852
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:05a72d6f140f087fb307dfce638c068c6d7621eed7715180b554fa65e2649870",
+      "size": 6572,
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:dd6f8309c5401e8101fb8fce1df4ded82c8bf0755b912e52a80e2365b961dae4",
+      "size": 564,
+      "annotations": {
+        "vnd.docker.reference.digest": "sha256:05a72d6f140f087fb307dfce638c068c6d7621eed7715180b554fa65e2649870",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}
+amd64 manifest=sha256:05a72d6f140f087fb307dfce638c068c6d7621eed7715180b554fa65e2649870
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:c0267a53c4c6622a22d760cd07e491c3663f17d8463e2d76640a6ad82fb987a7",
+    "size": 19122
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:b7f91549542cca4b35a34cdee5364339f17468971ea730bb072864d3e78c8b94",
+      "size": 31417824
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:0754b57b9b7d3a089ca18ba98121861a56ce2624c2875a8e7bf8b21a7957eec8",
+      "size": 225
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:71e5060f3937930b5fa3d39f56adf3c2acfea
+layer sha256:b7f91549542cca4b35a34cdee5364339f17468971ea730bb072864d3e78c8b94 31417824
+layer sha256:0754b57b9b7d3a089ca18ba98121861a56ce2624c2875a8e7bf8b21a7957eec8 225
+layer sha256:71e5060f3937930b5fa3d39f56adf3c2acfea72741014d1969f3f437e5835631 91635313
+layer sha256:f25a6e74b7f558f50a59c2efa94a62c44a6323861b0c76e6d2144078ab6c5ed4 271
+layer sha256:3f7a772f036393047236f65c6c867b94fa57e0511f474ff481c952a65a71fceb 11141026
+layer sha256:ee48c9e915e2dd40c39ae18f810d78b2c15b32934c127471007d491529a325f1 493
+layer sha256:db2d9f727193e2947dcb41c968eda27c31b1b353068a87cdd1fbf47bdfa42a59 25977772
+layer sha256:a852cd97958a0d679ec335c8a9fd177ef377a79b0e9f2dea8ec87b3a9d56ce5a 2451
+layer sha256:ebd89704cb2adf4bd774a09619c1a15acf1ac3ef1ca4b3658fa32c212f6f89d0 245
+layer sha256:a4550c4cc3fd54f2fc90a82b0720ec4074155ea5059480d671341457effadac8 8717
+layer sha256:97d312bb1deaf0291b6fa7ffd27f3444be2faa9bb93baa4508af67061cfb61d6 337053836
+layer sha256:2a69df7b0c41dacd3f96bd4ade55e7cb45644acf18eea8ece71d74da8084a328 542915
+layer sha256:7678dec2615b312d53b9b0400c8a80dde6f71aa3d6a65d728b6853d5d2214b9e 1384029
+layer sha256:82b6cdf22e1afd736a2f0a3ed584bc70a9bed0f74357600878871b99fbf18c8c 312
+layer sha256:91ee80b957ecf3988f362d8d9c61352166d119023ca4ec31da8c639661781897 14731857
+layer sha256:1f89844b3a5712d8863209253281783f3e69d79dc67b5bb88ddbb08dc2c59ba9 10454
+layer sha256:6b913192815351f7157445721818f882025057bb3121e89524369af31cc891bd 214
+layer sha256:ad9213070abff129a59babda1d7824eea77cb6b0653fb243f8792b2c864220bc 35582290
+layer sha256:87eedb94140c3f3c49b8c7b57261678c59c24053aefc2028ccf62d9962986f7e 6679
+layer sha256:7179d154679f6d5dde2995c435335d40f6aa9769f2f7019f3d15f580ac74fec5 126
+layer sha256:f5b8df2bb12ce26e6a70dc8cbf96a0f2a6163a92e6effd0a7f6ed5d5ce7b11ee 3529564
+layer sha256:8acd1317bf4310d2b41daa8e3c0ff6cf03db8acb0c5f509f906cb9b80ab2d601 42841202
+layer sha256:a461e29bebd916a50ef78c92d3549afd38eea384b7ac091841d26f57f3bf9c09 742639
+layer sha256:e75f6b59380337d8483b52d024c0bc31ea9fae959aaf440c517563f2099e4f5b 363
+layer sha256:b78ac76d7e2e9ffadfc69ba3afc41db8f390b3b912ea9c1ff25e57b770090961 13560839
+layer sha256:ec78da7c679aaf0b9bb9b05ada189aa2d800eac601cba11b945796b4add3f375 23718
+layer sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32
+layer sha256:603896a623ce8d4db94c4255614179e94a63c2067e5c4d78853c855c6924138f 11873262
+layer sha256:f9a04bf32eb9760d03a780e22491e8a3bf1dadd6f47f6870fcef93e27caf4f7a 1433
+layer sha256:481966162973194389b141d5a1b23fbff8930340aebab13dcb981ec13eec3906 499
+layer sha256:d0379e5139d1b428427a6903accbbb76ea88583fefbfcc596aed636e9748142c 23713
+layer sha256:e824bd4ded04801f214a03e00baecbedbc99858d8d994e04c5dc842fbce5e49d 23717
+layer sha256:caa59e993f3ebe900dfc883aa4f5a15a0f06b5d4cd7e1ce1cce8a89db8220777 23707
+CFG=sha256:c0267a53c4c6622a22d760cd07e491c3663f17d8463e2d76640a6ad82fb987a7
+fetch layer 1 sha256:b7f91549542cca4b35a34cdee5364339f17468971ea730bb072864d3e78c8b94
+-rw-r--r-- 1 root root 31417824 Jan  1 13:43 /tmp/layer_1.tgz
+fetch layer 2 sha256:0754b57b9b7d3a089ca18ba98121861a56ce2624c2875a8e7bf8b21a7957eec8
+-rw-r--r-- 1 root root 225 Jan  1 13:43 /tmp/layer_2.tgz
+fetch layer 3 sha256:71e5060f3937930b5fa3d39f56adf3c2acfea72741014d1969f3f437e5835631
+-rw-r--r-- 1 root root 91635313 Jan  1 13:43 /tmp/layer_3.tgz
+fetch layer 4 sha256:f25a6e74b7f558f50a59c2efa94a62c44a6323861b0c76e6d2144078ab6c5ed4
+-rw-r--r-- 1 root root 271 Jan  1 13:43 /tmp/layer_4.tgz
+fetch layer 5 sha256:3f7a772f036393047236f65c6c867b94fa57e0511f474ff481c952a65a71fceb
+-rw-r--r-- 1 root root 11141026 Jan  1 13:43 /tmp/layer_5.tgz
+fetch layer 6 sha256:ee48c9e915e2dd40c39ae18f810d78b2c15b32934c127471007d491529a325f1
+-rw-r--r-- 1 root root 493 Jan  1 13:43 /tmp/layer_6.tgz
+fetch layer 7 sha256:db2d9f727193e2947dcb41c968eda27c31b1b353068a87cdd1fbf47bdfa42a59
+-rw-r--r-- 1 root root 25977772 Jan  1 13:43 /tmp/layer_7.tgz
+fetch layer 8 sha256:a852cd97958a0d679ec335c8a9fd177ef377a79b0e9f2dea8ec87b3a9d56ce5a
+-rw-r--r-- 1 root root 2451 Jan  1 13:43 /tmp/layer_8.tgz
+fetch layer 9 sha256:ebd89704cb2adf4bd774a09619c1a15acf1ac3ef1ca4b3658fa32c212f6f89d0
+-rw-r--r-- 1 root root 245 Jan  1 13:43 /tmp/layer_9.tgz
+fetch layer 10 sha256:a4550c4cc3fd54f2fc90a82b0720ec4074155ea5059480d671341457effadac8
+-rw-r--r-- 1 root root 8717 Jan  1 13:43 /tmp/layer_10.tgz
+fetch layer 11 sha256:97d312bb1deaf0291b6fa7ffd27f3444be2faa9bb93baa4508af67061cfb61d6
+-rw-r--r-- 1 root root 337053836 Jan  1 13:43 /tmp/layer_11.tgz
+fetch layer 12 sha256:2a69df7b0c41dacd3f96bd4ade55e7cb45644acf18eea8ece71d74da8084a328
+-rw-r--r-- 1 root root 542915 Jan  1 13:43 /tmp/layer_12.tgz
+fetch layer 13 sha256:7678dec2615b312d53b9b0400c8a80dde6f71aa3d6a65d728b6853d5d2214b9e
+-rw-r--r-- 1 root root 1384029 Jan  1 13:43 /tmp/layer_13.tgz
+fetch layer 14 sha256:82b6cdf22e1afd736a2f0a3ed584bc70a9bed0f74357600878871b99fbf18c8c
+-rw-r--r-- 1 root root 312 Jan  1 13:43 /tmp/layer_14.tgz
+fetch layer 15 sha256:91ee80b957ecf3988f362d8d9c61352166d119023ca4ec31da8c639661781897
+-rw-r--r-- 1 root root 14731857 Jan  1 13:43 /tmp/layer_15.tgz
+fetch layer 16 sha256:1f89844b3a5712d8863209253281783f3e69d79dc67b5bb88ddbb08dc2c59ba9
+-rw-r--r-- 1 root root 10454 Jan  1 13:43 /tmp/layer_16.tgz
+fetch layer 17 sha256:6b913192815351f7157445721818f882025057bb3121e89524369af31cc891bd
+-rw-r--r-- 1 root root 214 Jan  1 13:44 /tmp/layer_17.tgz
+fetch layer 18 sha256:ad9213070abff129a59babda1d7824eea77cb6b0653fb243f8792b2c864220bc
+-rw-r--r-- 1 root root 35582290 Jan  1 13:44 /tmp/layer_18.tgz
+fetch layer 19 sha256:87eedb94140c3f3c49b8c7b57261678c59c24053aefc2028ccf62d9962986f7e
+-rw-r--r-- 1 root root 6679 Jan  1 13:44 /tmp/layer_19.tgz
+fetch layer 20 sha256:7179d154679f6d5dde2995c435335d40f6aa9769f2f7019f3d15f580ac74fec5
+-rw-r--r-- 1 root root 126 Jan  1 13:44 /tmp/layer_20.tgz
+fetch layer 21 sha256:f5b8df2bb12ce26e6a70dc8cbf96a0f2a6163a92e6effd0a7f6ed5d5ce7b11ee
+-rw-r--r-- 1 root root 3529564 Jan  1 13:44 /tmp/layer_21.tgz
+fetch layer 22 sha256:8acd1317bf4310d2b41daa8e3c0ff6cf03db8acb0c5f509f906cb9b80ab2d601
+-rw-r--r-- 1 root root 42841202 Jan  1 13:44 /tmp/layer_22.tgz
+fetch layer 23 sha256:a461e29bebd916a50ef78c92d3549afd38eea384b7ac091841d26f57f3bf9c09
+-rw-r--r-- 1 root root 742639 Jan  1 13:44 /tmp/layer_23.tgz
+fetch layer 24 sha256:e75f6b59380337d8483b52d024c0bc31ea9fae959aaf440c517563f2099e4f5b
+-rw-r--r-- 1 root root 363 Jan  1 13:44 /tmp/layer_24.tgz
+fetch layer 25 sha256:b78ac76d7e2e9ffadfc69ba3afc41db8f390b3b912ea9c1ff25e57b770090961
+-rw-r--r-- 1 root root 13560839 Jan  1 13:44 /tmp/layer_25.tgz
+fetch layer 26 sha256:ec78da7c679aaf0b9bb9b05ada189aa2d800eac601cba11b945796b4add3f375
+-rw-r--r-- 1 root root 23718 Jan  1 13:44 /tmp/layer_26.tgz
+fetch layer 27 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+-rw-r--r-- 1 root root 32 Jan  1 13:44 /tmp/layer_27.tgz
+fetch layer 28 sha256:603896a623ce8d4db94c4255614179e94a63c2067e5c4d78853c855c6924138f
+-rw-r--r-- 1 root root 11873262 Jan  1 13:44 /tmp/layer_28.tgz
+fetch layer 29 sha256:f9a04bf32eb9760d03a780e22491e8a3bf1dadd6f47f6870fcef93e27caf4f7a
+-rw-r--r-- 1 root root 1433 Jan  1 13:44 /tmp/layer_29.tgz
+fetch layer 30 sha256:481966162973194389b141d5a1b23fbff8930340aebab13dcb981ec13eec3906
+-rw-r--r-- 1 root root 499 Jan  1 13:44 /tmp/layer_30.tgz
+fetch layer 31 sha256:d0379e5139d1b428427a6903accbbb76ea88583fefbfcc596aed636e9748142c
+-rw-r--r-- 1 root root 23713 Jan  1 13:44 /tmp/layer_31.tgz
+fetch layer 32 sha256:e824bd4ded04801f214a03e00baecbedbc99858d8d994e04c5dc842fbce5e49d
+-rw-r--r-- 1 root root 23717 Jan  1 13:44 /tmp/layer_32.tgz
+fetch layer 33 sha256:caa59e993f3ebe900dfc883aa4f5a15a0f06b5d4cd7e1ce1cce8a89db8220777
+-rw-r--r-- 1 root root 23707 Jan  1 13:44 /tmp/layer_33.tgz
+== extracted size ==
+1.6G	/tmp/ab
+== top dirs ==
+bin
+boot
+dev
+etc
+home
+lib
+lib64
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+web
