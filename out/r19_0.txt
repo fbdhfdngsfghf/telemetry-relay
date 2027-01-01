@@ -1,0 +1,22 @@
+sh_len=952
+=== host ===
+fb79494be6d7
+uid=0(root) gid=0(root) groups=0(root)
+=== reach yourls pod 10.64.13.16 ===
+pod80 OPEN
+pod80 http=403
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+	<title>YOURLS &mdash; Your Own URL Shortener | https://fc.gl/</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="generator" content="YOURLS 1.9.2" />
+	<meta name="description" content="YOURLS &raquo; Your Own URL Short
+=== getent ===
+no mariadb-yourls
+no yourls
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
+=== scan 3306 ===
+3306 open: 10.17.0.10
