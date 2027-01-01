@@ -1,0 +1,72 @@
+sh_len=964
+== resolv.conf ==
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
+== getent relk ==
+== tenants/current ==
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Length: 395
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/json
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: no-referrer
+X-Appsmith-Request-Id: ccebfd18-2285-4b04-b5d5-baafc77ef60c
+X-Content-Type-Options: nosniff
+X-Mdc-Thread: reactor-http-epoll-4
+X-Request-Id: invalid_request_id
+X-Xss-Protection: 0
+Date: Fri, 01 Jan 2027 01:17:18 GMT
+
+{"responseMeta":{"status":200,"success":true},"data":{"userPermissions":[],"instanceId":"62d923c739f5ff4ae6292055","tenantConfiguration":{"isFormLoginEnabled":true,"instanceName":"Appsmith","license":{"plan":"FREE"},"emailVerificationEnabled":false,"thirdPartyAuths":null,"migrationStatus":"COMPLETED","featuresWithPendingMigration":{},"isAtomicPushAllowed":false},"new":true},"errorDisplay":""}
+== consolidated-api/view ==
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Length: 7601
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/json
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: no-referrer
+X-Appsmith-Request-Id: 4098a9bf-5ca5-4019-a537-b3c870f20367
+X-Content-Type-Options: nosniff
+X-Mdc-Thread: boundedElastic-114
+X-Request-Id: invalid_request_id
+X-Xss-Protection: 0
+Date: Fri, 01 Jan 2027 01:17:18 GMT
+
+{"responseMeta":{"status":200,"success":true},"data":{"userProfile":{"responseMeta":{"status":200,"success":true},"data":{"email":"anonymousUser","workspaceIds":[],"username":"anonymousUser","name":"anonymousUser","enableTelemetry":false,"roles":["Upgrade to business plan to access roles and groups for conditional business logic"],"groups":["Upgrade to business plan to access roles and groups for conditional business logic"],"accountNonExpired":true,"accountNonLocked":true,"credentialsNonExpired":true,"emptyInstance":false,"isAnonymous":true,"isEnabled":true,"isSuperUser":false,"isConfigurable":true,"adminSettingsVisible":false,"isIntercomConsentGiven":false},"errorDisplay":""},"featureFlags":{"responseMeta":{"status":200,"success":true},"data":{"release_git_reset_optimization_enabled":true,"license_git_unlimited_repo_enabled":false,"ab_learnability_ease_of_initial_use_enabled":true,"license_sso_saml_enabled":false,"release_evaluation_scope_cache":true,"release_git_cleanup_feature_enabled":false,"deprecate_custom_fusioncharts_enabled":true,"ab_ds_binding_enabled":true,"release_reactive_actions_enabled":true,"ab_premium_datasources_view_enabled":true,"license_appsmithai_enabled":true,"ab_create_new_apps_enabled":false,"license_responses_api_enabled":false,"license_multi_org_enabled":false,"license_x_site_embedding_enabled":false,"ab_show_templates_instead_of_blank_canvas_enabled":true,"release_workflows_enabled":false,"release_ads_entity_item_enabled":false,"ask_ai_sql":false,"release_show_partial_import_export_enabled":true,"release_query_module_enabled":false,"ab_learnability_discoverability_collapse_all_except_data_enabled":true,"ab_one_click_learning_popover_enabled":false,"ab_ds_schema_enabled":true,"rollout_side_by_side_enabled":true,"release_custom_widget_ai_builder":false,"release_ui_module_enabled":false,"release_workflows_hitl_crud_enabled":false,"ab_appsmith_ai_query":false,"ab_start_with_data_default_enabled":true,"release_table_custom_sort_function_enabled":false,"release_app_sidebar_enabled":false,"release-tablev-2-infinitescroll-enabled-false":false,"release_side_by_side_ide_enabled":false,"license_git_branch_protection_enabled":false,"license_monitoring_enabled":false,"release_table_serverside_filtering_enabled":false,"release_show_new_sidebar_announcement_enabled":false,"configure_block_event_tracking_for_anonymous_users":true,"release_custom_widgets_enabled":true,"release_workflows_entity_exlorer_update_enabled":false,"release_ide_datasource_selector_enabled":true,"rollout_datasource_test_rate_limit_enabled":false,"release_ui_module_on_input_change_enabled":false,"rollout_js_enabled_one_click_binding_enabled":true,"license_ai_agent_instance_enabled":false,"license_scheduled_backup_enabled":false,"ab_wds_enabled":false,"release_window_dimensions_enabled":true,"license_message_listener_enabled":false,"config_user_session_recordings_enabled":true,"release_custom_echarts_enabled":true,"release_layout_conversion_enabled":false,"kill_session_recordings_enabled":true,"release_ai_chat_integrations_enabled":false,"release_git_modularisation_enabled":false,"ab_property_pane_section_collapsedbydefault_enabled":false,"release_table_custom_loading_state_enabled":true,"rollout_optimise_diff_enabled":false,"release_branding_logo_resize_enabled":false,"release_appnavigationlogoupload_enabled":false,"rollout_editor_pane_segments_enabled":true,"release_show_create_app_from_templates_enabled":true,"license_ask_ai_config_enabled":false,"license_private_embeds_enabled":false,"ab_gif_signposting_enabled":false,"release_show_publish_app_to_community_enabled":false,"license_session_timeout_enabled":false,"release_git_continuous_delivery_enabled":true,"release_ide_animations_enabled":false,"release_datasource_environments_enabled":false,"release_git_status_granular_enabled":true,"release_package_ide_full_mode_enabled":false,"release_table_infinitescroll_enabled":false,"release_git_branch_protection_enabled":false,"release_snowflake_key_pair_auth_enabled":false,"release_git_api_contracts_enabled":false,"license_sso_oidc_enabled":false,"release_workflows_hitl_query_enabled":false,"release_multi_env_view_mode_enabled":false,"ab_gsheet_schema_enabled":true,"ab_flip_primary_secondary_ctas_dsform_enabled":false,"release_table_cell_label_value_enabled":false,"ask_ai_js":false,"license_connection_pool_size_enabled":false,"release_show_new_sidebar_pages_pane_enabled":false,"release_widgetdiscovery_enabled":true,"release_drag_drop_building_blocks_enabled":false,"release_embed_hide_share_settings_enabled":false,"release_git_server_autocommit_feature_enabled":false,"rollout_remove_feature_walkthrough_enabled":false,"release_gs_all_sheets_options_enabled":true,"ab_ai_js_function_completion_enabled":false,"release_git_connect_v2_enabled":true,"release_workflow_visualization_enabled":false,"license_scim_enabled":false,"ask_ai":false,"license_audit_logs_enabled":false,"license_gac_enabled":false,"release_external_saas_plugins_enabled":false,"release_dependency_caching_published_mode_enabled":false,"release_static_url_enabled":false,"release_segmented_package_explorer_enabled":false,"release_server_dsl_migrations_enabled":true,"release_module_reference_enabled":false,"ab_mock_mongo_schema_enabled":true,"license_bigquery_enabled":false,"ab_request_new_integration_enabled":true,"release_git_autocommit_feature_enabled":false,"license_approved_analytics_enabled":false,"ab_rts_git_reset_enabled":false,"license_ai_agent_enabled":false,"rollout_eslint_enabled":false,"license_static_url_enabled":false,"release_jit_package_pull_enabled":false,"license_branding_enabled":false,"release_anvil_enabled":false,"release_authentication_retry_enabled":false,"ab_onboarding_flow_start_with_data_dev_only_enabled":false,"release_dynamodb_connection_time_to_live_enabled":false,"release_git_persist_branch_enabled":true,"license_session_limit_enabled":false,"release_table_html_column_type_enabled":false,"license_external_saas_plugins_enabled":false,"rollout_app_sidebar_enabled":true,"release_paid_features_tagging_enabled":false,"ab_ai_button_sql_enabled":false,"rollout_consolidated_page_load_fetch_enabled":true,"config_mask_session_recordings_enabled":true,"release_git_status_lite_enabled":false,"release_git_autocommit_eligibility_enabled":false,"license_custom_environments_enabled":false,"rollout_workflow_scheduler_enabled":false,"release_ide_tabs_revamp_enabled":false,"ab_test_flag":false,"release_fn_calling_enabled":false,"release_alphabetical_ordering_enabled":true,"license_pac_enabled":false,"release_jsobjects_onpageunloadactions_enabled":false,"ab_env_walkthrough_enabled":false,"license_anvil_enabled":false,"release_workflows_entity_explorer_update_enabled":false,"license_git_continuous_delivery_enabled":false,"release_knowledge_base_enabled":false,"license_widget_rtl_support_enabled":false,"release_actions_redesign_enabled":false,"release_git_package_enabled":false,"release_native_workflow_engine_enabled":false,"release_google_sheets_shared_drive_support_enabled":false},"errorDisplay":""},"tenantConfig":{"responseMeta":{"status":200,"success":true},"data":{"userPermissions":[],"instanceId":"62d923c739f5ff4ae6292055","tenantConfiguration":{"isFormLoginEnabled":true,"instanceName":"Appsmith","license":{"plan":"FREE"},"emailVerificationEnabled":false,"thirdPartyAuths":null,"migrationStatus":"COMPLETED","featuresWithPendingMigration":{},"isAtomicPushAllowed":false},"new":true},"errorDisplay":""},"productAlert":{"responseMeta":{"status":200,"success":true},"data":{},"errorDisplay":""}},"errorDisplay":""}
+== admin/env ==
+401 0
+
+== version probes ==
+/api/v1/version                        401 0
+
+/api/v1/instance/version               401 0
+
+/api/v1/appsmith/version               401 0
+
+/api/v1/health                         200 92
+{"responseMeta":{"status":200,"success":true},"data":"All systems are up","errorDisplay":""}
+/api/v1/healthz                        401 0
+
+/health                                200 5875
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"/><title>Appsmith</title><style>#loader{position:fixed;le
+/api/v1/users/me                       200 618
+{"responseMeta":{"status":200,"success":true},"data":{"email":"anonymousUser","workspaceIds":[],"username":"anonymousUser","name":"anonymousUser","enableTelemetry":false,"roles":["Upgrade to business 
+/api/v1/applications/public            405 143
+{"responseMeta":{"status":405,"message":"405 METHOD_NOT_ALLOWED \"Request method 'GET' is not supported.\"","success":false},"errorDisplay":""}
+/api/v1/applications                   405 143
+{"responseMeta":{"status":405,"message":"405 METHOD_NOT_ALLOWED \"Request method 'GET' is not supported.\"","success":false},"errorDisplay":""}
+/api/v1/pages/public                   404 231
+{"responseMeta":{"status":404,"success":false,"error":{"code":"AE-APP-4027","title":"INTERNAL_ERROR","message":"Unable to find page public","errorType":"No resource found"}},"errorDisplay":"AE-APP-402
+/api/v1/supervisor/status              401 0
+
+/supervisor/status                     401 137
+<head> <title>Error response</title> </head> <body> <h1>Error response</h1> <p>Error code 401. <p>Message: Unauthorized. </body> 
+/api/v1/instance                       401 0
+
+/api/v1/admin/super                    401 0
+
