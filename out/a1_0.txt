@@ -1,0 +1,28 @@
+sh_len=925
+== id ==
+uid=0(root) gid=0(root) groups=0(root)
+fb79494be6d7
+Fri Jan  1 01:16:55 UTC 2027
+== appsmith 80 ==
+code=200 size=5875 ct=text/html; charset=utf-8
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"/><title>Appsmith</title><style>#loader{position:fixed;left:0;top:0;height:4px;background:#d7d7d7;transition:all ease-in .3s}</style><script>const parseConfig=e=>{if(e.startsWith("{")&&e.startsWith("}")||0===e.indexOf("__")||0===e.indexOf("$")||0===e.indexOf("%"))return"";const n=e.trim();return"false"!==n.toLowerCase()&&""!==n&&("true"===n.toLowerCase()|
+== appsmith 443 ==
+code=200 size=5875 ct=text/html; charset=utf-8
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+content-security-policy: frame-ancestors 'self'
+content-type: text/html; charset=utf-8
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"/><title>Appsmith</title><style>#loader{position:fixed;left:0;top:0;height:4px;background:#d7d7d7;transition:all ease-in .3s}</style><script>const parseConfig=e=>{if(e.startsWith("{")&&e.startsWith("}")||0===e.indexOf("__")||0===e.indexOf("$")||0===e.indexOf("%"))return"";const n=e.trim();return"false"!==n.toLowerCase()&&""!==n&&("true"===n.toLowerCase()|
+== appsmith 443 host header ==
+code=200 size=5875
+== caddy 2019 ==
+head: cannot open '/tmp/c2019.txt' for reading: No such file or directory
+
+== ports via bash ==
+open 80
+open 443
+closed/filtered 2019
+closed/filtered 8080
+closed/filtered 9000
+closed/filtered 3000
