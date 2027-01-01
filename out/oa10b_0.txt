@@ -1,0 +1,173 @@
+sh_len=4051
+COPY 1
+=== identity ===
+postgres|postgres|oauth|PostgreSQL 15.20 on x86_64-pc-linux-gnu, compiled by Debian clang version 12.0.1, 64-bit
+off
+=== roles ===
+cloudsqladmin|t|t|t|t|t|t|t
+cloudsqlagent|f|t|t|t|t|f|f
+cloudsqlconnpooladmin|f|t|f|f|t|f|f
+cloudsqliamgroup|f|t|f|f|f|f|f
+cloudsqliamgroupserviceaccount|f|t|f|f|f|f|f
+cloudsqliamgroupuser|f|t|f|f|f|f|f
+cloudsqliamserviceaccount|f|t|f|f|f|f|f
+cloudsqliamuser|f|t|f|f|f|f|f
+cloudsqliamworkforceidentity|f|t|f|f|f|f|f
+cloudsqlimportexport|f|t|t|t|t|f|f
+cloudsqlinactiveuser|f|t|f|f|f|f|f
+cloudsqllogical|f|t|f|f|f|f|t
+cloudsqlobservability|f|t|f|f|t|f|f
+cloudsqlreplica|f|t|f|f|t|f|t
+cloudsqlsuperuser|f|t|t|t|t|f|f
+coreback_oauth_ro|f|f|f|f|t|f|f
+inpr3mium|f|t|t|t|t|f|f
+oauth|f|t|t|t|t|f|f
+pg_checkpoint|f|t|f|f|f|f|f
+pg_database_owner|f|t|f|f|f|f|f
+pg_execute_server_program|f|t|f|f|f|f|f
+pg_monitor|f|t|f|f|f|f|f
+pg_read_all_data|f|t|f|f|f|f|f
+pg_read_all_settings|f|t|f|f|f|f|f
+pg_read_all_stats|f|t|f|f|f|f|f
+pg_read_server_files|f|t|f|f|f|f|f
+pg_signal_backend|f|t|f|f|f|f|f
+pg_stat_scan_tables|f|t|f|f|f|f|f
+pg_write_all_data|f|t|f|f|f|f|f
+pg_write_server_files|f|t|f|f|f|f|f
+postgres|f|t|t|t|t|f|f
+=== memberships ===
+cloudsqlsuperuser|cloudsqlagent|f
+cloudsqlsuperuser|cloudsqlimportexport|f
+cloudsqlsuperuser|cloudsqllogical|f
+cloudsqlsuperuser|inpr3mium|f
+cloudsqlsuperuser|oauth|f
+cloudsqlsuperuser|postgres|f
+pg_checkpoint|cloudsqlsuperuser|t
+pg_monitor|cloudsqlobservability|f
+pg_monitor|cloudsqlreplica|f
+pg_monitor|cloudsqlsuperuser|f
+pg_read_all_settings|pg_monitor|f
+pg_read_all_stats|pg_monitor|f
+pg_signal_backend|cloudsqlsuperuser|f
+pg_stat_scan_tables|pg_monitor|f
+=== public tables owner/acl ===
+access_code|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=ar/inpr3mium}
+access_token|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arw/inpr3mium}
+authorized_permissions|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+bak_compte_financer_authorized_permissions|r|inpr3mium|
+bak_compte_financer_client|r|inpr3mium|
+bak_compte_financer_client_allowed_workflows|r|inpr3mium|
+bak_compte_financer_client_granttype|r|inpr3mium|
+bak_compte_financer_client_i18n|r|inpr3mium|
+bak_compte_financer_client_resource|r|inpr3mium|
+bak_compte_financer_client_scope|r|inpr3mium|
+bak_compte_financer_organizations_clients|r|inpr3mium|
+bak_compte_financer_rate_limit|r|inpr3mium|
+bucket_acl|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwdD/inpr3mium}
+client|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+client_allowed_workflows|r|inpr3mium|
+client_granttype|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+client_i18n|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+client_notification_feeds|r|inpr3mium|
+client_resource|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+client_scope|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+doctrine_migration_versions|r|inpr3mium|
+domain_whitelist_relations|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwdDxt/inpr3mium}
+granttype|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+key_value_config|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+metabase_access|r|inpr3mium|
+organizations_clients|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+permissions|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+rate_limit|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+resource_scope|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+resource_scope_user_scope|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+resource_server|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium,coreback_oauth_ro=r/inpr3mium}
+revoked_codes|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=ar/inpr3mium}
+revoked_refresh_token|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=ar/inpr3mium}
+revoked_tokens|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwdD/inpr3mium}
+scope|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+scope_permissions|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=r/inpr3mium}
+session|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+sso_sessions|r|inpr3mium|{inpr3mium=arwdDxt/inpr3mium,oauth=arwd/inpr3mium}
+=== relkind check for big tables ===
+access_code|r|inpr3mium|19100652|10255589376
+access_token|r|inpr3mium|67033952|186094411776
+client|r|inpr3mium|103|139264
+organizations_clients|r|inpr3mium|392744|99139584
+revoked_codes|r|inpr3mium|19221996|5307572224
+session|r|inpr3mium|109157|62947328
+=== has_table_privilege ===
+client|f|f|f|f
+access_token|f|f|f|f
+access_code|f|f|f|f
+organizations_clients|f|f|f|f
+session|f|f|f|f
+revoked_codes|f|f|f|f
+revoked_tokens|f|f|f|f
+authorized_permissions|f|f|f|f
+client_i18n|f|f|f|f
+=== namespace acl ===
+information_schema|cloudsqladmin|{cloudsqladmin=UC/cloudsqladmin,=U/cloudsqladmin}
+pg_catalog|cloudsqladmin|{cloudsqladmin=UC/cloudsqladmin,=U/cloudsqladmin}
+pg_temp_21|cloudsqladmin|
+pg_temp_4|cloudsqladmin|
+pg_toast|cloudsqladmin|
+pg_toast_temp_21|cloudsqladmin|
+pg_toast_temp_4|cloudsqladmin|
+public|cloudsqlsuperuser|{cloudsqlsuperuser=UC/cloudsqlsuperuser,=UC/cloudsqlsuperuser,coreback_oauth_ro=U/cloudsqlsuperuser}
+=== policies ===
+=== secdef funcs ===
+=== public funcs ===
+gin_extract_query_trgm|text, internal, smallint, internal, internal, internal, internal
+gin_extract_value_trgm|text, internal
+gin_trgm_consistent|internal, smallint, text, integer, internal, internal, internal, internal
+gin_trgm_triconsistent|internal, smallint, text, integer, internal, internal, internal
+gtrgm_compress|internal
+gtrgm_consistent|internal, text, smallint, oid, internal
+gtrgm_decompress|internal
+gtrgm_distance|internal, text, smallint, oid, internal
+gtrgm_in|cstring
+gtrgm_options|internal
+gtrgm_out|gtrgm
+gtrgm_penalty|internal, internal, internal
+gtrgm_picksplit|internal, internal
+gtrgm_same|gtrgm, gtrgm, internal
+gtrgm_union|internal, internal
+set_limit|real
+show_limit|
+show_trgm|text
+similarity|text, text
+similarity_dist|text, text
+similarity_op|text, text
+strict_word_similarity|text, text
+strict_word_similarity_commutator_op|text, text
+strict_word_similarity_dist_commutator_op|text, text
+strict_word_similarity_dist_op|text, text
+strict_word_similarity_op|text, text
+uuid_generate_v1|
+uuid_generate_v1mc|
+uuid_generate_v3|namespace uuid, name text
+uuid_generate_v4|
+uuid_generate_v5|namespace uuid, name text
+uuid_nil|
+uuid_ns_dns|
+uuid_ns_oid|
+uuid_ns_url|
+uuid_ns_x500|
+word_similarity|text, text
+word_similarity_commutator_op|text, text
+word_similarity_dist_commutator_op|text, text
+word_similarity_dist_op|text, text
+word_similarity_op|text, text
+=== column privs ===
+=== extensions ===
+plpgsql|1.0
+uuid-ossp|1.1
+pg_trgm|1.6
+=== settings ===
+default_transaction_read_only|off
+row_security|on
+search_path|"$user", public
+---RC=0
+P6_OPEN
+
