@@ -1,0 +1,61 @@
+sh_len=782
+== meili pod
+HTTP/1.1 200 OK
+content-length: 22
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+content-type: application/json
+date: Fri, 01 Jan 2027 02:11:44 GMT
+
+{"status":"available"}
+== meili indexes (no auth)
+HTTP/1.1 401 Unauthorized
+content-length: 221
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+content-type: application/json
+date: Fri, 01 Jan 2027 02:11:44 GMT
+
+{"message":"The Authorization header is missing. It must use the bearer authorization method.","code":"missing_authorization_header","type":"auth","link":"https://docs.meilisearch.com/errors#missing_authorization_header"}== pc pod 10.64.4.2:80 root
+HTTP/1.1 404 Not Found
+Server: nginx/1.18.0
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.2.27
+Vary: Accept
+Cache-Control: no-cache, private
+Date: Fri, 01 Jan 2027 02:11:45 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>An Error Occurred: Not Found</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>❌</text></svg>" />
+    <style>body { background-color: #fff; color: #222; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; }
+.container { margin: 30px; max-width: 600px; }
+h1 { color: #dc3545; font-size: 24px; }
+== pc pod 10.64.4.2:80 api products/x
+HTTP/1.1 405 Method Not Allowed
+Server: nginx/1.18.0
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.2.27
+Cache-Control: no-cache, private
+Date: Fri, 01 Jan 2027 02:11:45 GMT
+
+{"error":{"code":"method_not_allowed","message":"No route found for \u0022GET http:\/\/10.64.4.2\/api\/v1\/products\/x\u0022: Method Not Allowed (Allow: PUT, DELETE)"}}== pc pod 10.64.5.3:80 api products
+HTTP/1.1 200 OK
+Server: nginx/1.18.0
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.2.27
+Cache-Control: no-cache, private
+Date: Fri, 01 Jan 2027 02:11:46 GMT
+
+{"data":[{"uuid":"9372fecb-a109-42a9-95f3-0b1faabe04ac","created_at":"2026-12-26T04:15:32+01:00","updated_at":"2026-12-27T01:20:30+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"f5a66ee4-41bc-43dc-9afb-c035ec187829","created_at":"2026-12-26T04:15:31+01:00","updated_at":"2026-12-27T01:20:30+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"f304b504-9202-4c99-a6f5-abf5bdfab4fd","created_at":"2026-12-26T04:15:31+01:00","updated_at":"2026-12-27T01:20:30+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"25a1f436-37c2-4857-8a74-ea3dbaff8b3d","created_at":"2026-12-25T04:15:39+01:00","updated_at":"2026-12-26T01:20:46+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"3f6a0dee-5b47-4b8f-87d2-bba0dacf9530","created_at":"2026-12-25T04:15:39+01:00","updated_at":"2026-12-26T01:20:48+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"d4ead74a-1734-4f8a-9c8f-4b2217bbf55a","created_at":"2026-12-25T04:15:39+01:00","updated_at":"2026-12-26T01:20:49+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"606782fc-d9ce-4852-beea-ca24110b65c3","created_at":"2026-12-25T04:15:38+01:00","updated_at":"2026-12-29T02:40:34+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"f5b53e73-1f41-447b-9219-808890e1cb4e","created_at":"2026-12-25T04:15:38+01:00","updated_at":"2026-12-26T01:20:47+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"79cdcb36-a4f1-4293-aa54-c3d30c0c407f","created_at":"2026-12-25T04:15:37+01:00","updated_at":"2026-12-26T04:17:36+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"91a99052-9a3e-42e7-b8e4-9aaed83c2a42","created_at":"2026-12-25T04:15:37+01:00","updated_at":"2026-12-26T04:17:36+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"e2e14b84-2447-4143-9ddf-09d734605135","created_at":"2026-12-25T04:15:37+01:00","updated_at":"2026-12-26T04:17:36+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"88e44559-718a-4b7f-9af6-10a8024fd6b6","created_at":"2026-12-25T04:15:36+01:00","updated_at":"2026-12-26T04:17:35+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"048641e4-39ce-4e5a-be09-0a83e37d85c6","created_at":"2026-12-25T04:15:36+01:00","updated_at":"2026-12-26T01:20:46+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"480997a9-d3da-4f31-8e1b-3ccf61398e16","created_at":"2026-12-25T04:15:36+01:00","updated_at":"2026-12-26T04:17:36+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"237e2509-21ab-4b57-a065-ac442af1ee24","created_at":"2026-12-25T04:15:36+01:00","updated_at":"2026-12-26T04:17:36+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"9bd6011a-6df5-4271-a350-078bc6f1cc1b","created_at":"2026-12-25T04:15:35+01:00","updated_at":"2026-12-29T02:36:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"7a965048-d7e9-4fc6-86e9-9e937159f728","created_at":"2026-12-25T04:15:35+01:00","updated_at":"2026-12-29T02:42:08+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"8573c02d-31e1-47d0-b06e-9efbdef315ab","created_at":"2026-12-25T04:15:34+01:00","updated_at":"2026-12-26T01:20:49+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"7a7f19cc-32d4-4a92-9236-32966f910fd0","created_at":"2026-12-24T04:15:56+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"9034f241-56d8-4930-a85a-4df2ade45c7f","created_at":"2026-12-24T04:15:56+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"3ba076e8-6003-4596-84fc-5351f85aa7b1","created_at":"2026-12-24T04:15:55+01:00","updated_at":"2026-12-25T01:21:03+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"ec6b2e62-6ceb-40c6-8db7-7676d4e9b629","created_at":"2026-12-24T04:15:55+01:00","updated_at":"2026-12-25T01:21:09+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"f09b32d7-cc62-4db9-98e0-904fa8815ce0","created_at":"2026-12-24T04:15:55+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"6f16b5ca-4435-412f-a9bf-37a1b77b17d8","created_at":"2026-12-24T04:15:55+01:00","updated_at":"2026-12-29T02:44:14+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"e9c2edce-8f0c-449d-b6dd-86a2a6fa08f5","created_at":"2026-12-24T04:15:55+01:00","updated_at":"2026-12-25T01:21:06+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"a5e33254-9ab2-4085-b153-667cf4b1dd8f","created_at":"2026-12-24T04:15:54+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"37c1114b-49a7-4288-b199-00a4d6d7aa51","created_at":"2026-12-24T04:15:54+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"0fbdae08-7ba5-4c74-a3ff-bd8837635c1c","created_at":"2026-12-24T04:15:54+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"08f05a7d-ece2-4d0a-abb9-cc1f57fea756","created_at":"2026-12-24T04:15:54+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"},{"uuid":"ddf54f84-44dc-4a78-b8ee-d742dc8073a9","created_at":"2026-12-24T04:15:54+01:00","updated_at":"2026-12-25T04:21:37+01:00","created_by":"b766a9d4-629f-11ec-b94b-0242ac120006"}],"meta":{"total":30,"page":1,"per_page":30,"last_page":1},"links":{"self":"\/api\/v1\/products?page=1\u0026itemsPerPage=30","first":"\/api\/v1\/products?page=1\u0026itemsPerPage=30","last":"\/api\/v1\/products?page=1\u0026itemsPerPage=30","next":null}}== mcp svc svcname via 10.108.199.101 port 8080 health
+== try productcloud via k8s svc name in /etc/hosts?
+== tcp check node ports
+tcp80ok
