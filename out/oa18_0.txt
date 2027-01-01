@@ -1,0 +1,14 @@
+sh_len=1568
+COPY 1
+SET
+== before revoke ==
+t
+REVOKE ROLE
+REVOKE ROLE
+== after revoke ==
+f|f
+cloudsqlsuperuser|postgres|10|f
+== try select ==
+psql:/tmp/qa8.sql:10: ERROR:  permission denied for table client
+---RC=0
+
