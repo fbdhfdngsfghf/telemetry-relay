@@ -1,0 +1,17 @@
+sh_len=3704
+=== port scan 10.17.0.10 ===
+open 22
+open 3306
+open 6379
+=== mysql connect 10.17.0.10 ===
+server=11.6.2-MariaDB-ubu2404 plugin=mysql_native_password alen=21
+AUTH OK
+[["11.6.2-MariaDB-ubu2404", "root@10.17.0.75", "e94cc448ba06", "3306"]]
+[["information_schema"], ["mysql"], ["performance_schema"], ["sys"], ["yourls"]]
+[["GRANT ALL PRIVILEGES ON *.* TO `root`@`%` IDENTIFIED BY PASSWORD '*0FCFB43E00BF3D0C187B5BF0507434D81B5D9C24' WITH GRANT OPTION"], ["GRANT PROXY ON ''@'%' TO 'root'@'%' WITH GRANT OPTION"]]
+[["/usr/lib/mysql/plugin/", nil, "/var/lib/mysql/"]]
+[["general_log", "OFF"], ["general_log_file", "e94cc448ba06.log"]]
+[["mariadb.sys", "localhost", "mysql_native_password"], ["root", "localhost", "mysql_native_password"], ["root", "%", "mysql_native_password"], ["healthcheck", "127.0.0.1", "mysql_native_password"], ["healthcheck", "::1", "mysql_native_password"], ["healthcheck", "localhost", "mysql_native_password"]]
+[["106552"]]
+[["version", "1.9.2"], ["db_version", "506"], ["next_id", "2"], ["active_plugins", "a:1:{i:0;s:27:\"random-shorturls/plugin.php\";}"], ["core_version_checks", "O:8:\"stdClass\":4:{s:15:\"failed_attempts\";i:0;s:12:\"last_attempt\";i:1798766503;s:11:\"last_result\";O:8:\"stdClass\":2:{s:6:\""], ["random_shorturls_length", "11"]]
+[["yourls", "yourls_options", "6"], ["yourls", "yourls_url", "116126"], ["yourls", "yourls_log", "402"]]
