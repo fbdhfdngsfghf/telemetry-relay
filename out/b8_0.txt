@@ -1,0 +1,35 @@
+sh_len=958
+--- users/features
+{"responseMeta":{"status":200,"success":true},"data":{"release_git_reset_optimization_enabled":true,"license_git_unlimited_repo_enabled":false,"ab_learnability_ease_of_initial_use_enabled":true,"license_sso_saml_enabled":false,"release_evaluation_scope_cache":true,"release_git_cleanup_feature_enabled":false,"deprecate_custom_fusioncharts_enabled":true,"ab_ds_binding_enabled":true,"release_reactive_actions_enabled":true,"ab_premium_datasources_view_enabled":true,"license_appsmithai_enabled":true,
+--- users/super POST
+{"responseMeta":{"status":400,"success":false,"error":{"code":"AE-BAD-4000","title":"Invalid request","message":"Bad request: Malformed parameter 'originHeader' for UserController.createSuperUser","errorType":"BAD_REQUEST"}},"errorDisplay":"AE-BAD-4000: Bad request: Malformed parameter 'originHeader' for UserController.createSuperUser"}
+[400]
+
+--- users/forgotPassword POST
+{"responseMeta":{"status":400,"success":false,"error":{"code":"AE-BAD-4000","title":"Invalid request","message":"Bad request: Malformed parameter 'originHeader' for UserController.forgotPasswordRequest","errorType":"BAD_REQUEST"}},"errorDisplay":"AE-BAD-4000: Bad request: Malformed parameter 'originHeader' for UserController.forgotPasswordRequest"}
+[400]
+
+--- applications/home
+{"responseMeta":{"status":400,"success":false,"error":{"code":"AE-APP-4000","title":"ARGUMENT_ERROR","message":"Please enter a valid parameter workspaceId.","errorType":"Invalid parameter"}},"errorDisplay":"AE-APP-4000: Please enter a valid parameter workspaceId."}
+[400]
+
+--- applications/releaseItems
+{"responseMeta":{"status":401,"success":false,"error":{"code":"AE-APP-4020","title":"AUTHENTICATION_ERROR","message":"You are not logged in. Please sign in with the registered email ID or sign up","errorType":"User not signed in"}},"errorDisplay":"AE-APP-4020: You are not logged in. Please sign in with the registered email ID or sign up"}
+[401]
+
+--- applications/view/0
+
+[200]
+
+--- pages/view/application/0
+{"responseMeta":{"status":404,"success":false,"error":{"code":"AE-ACL-4004","title":"INTERNAL_ERROR","message":"Unable to find application 000000000000000000000000. Either the asset doesn't exist or you don't have required permissions","errorType":"No resource found or permission denied"}},"errorDisplay":"AE-ACL-4004: Unable to find application 000000000000000000000000. Either the asset doesn't exist or you don't have required permissions"}
+[404]
+
+--- actions/view
+{"responseMeta":{"status":200,"success":true},"data":[],"errorDisplay":""}
+[200]
+
+--- usage-pulse
+{"responseMeta":{"status":400,"success":false,"error":{"code":"AE-APP-4000","title":"ARGUMENT_ERROR","message":"Please enter a valid parameter viewMode.","errorType":"Invalid parameter"}},"errorDisplay":"AE-APP-4000: Please enter a valid parameter viewMode."}
+[400]
+
