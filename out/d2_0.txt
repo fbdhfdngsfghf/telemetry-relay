@@ -1,0 +1,46 @@
+sh_len=742
+== resolv
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
+== dns via 10.64.0.27
+productcloud -> 
+productcloud.prod.svc.cluster.local -> 10.108.200.210
+mcp-productcloud.prod.svc.cluster.local -> 10.108.199.101
+redis.prod.svc.cluster.local -> 10.235.174.131
+meilisearch.meilisearch.svc.cluster.local -> 
+meilisearch.prod.svc.cluster.local -> 10.108.198.238
+== curl productcloud svc 80 via ip (resolve later)
+== curl mcp pod 10.64.9.13:8080
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 139
+Date: Fri, 01 Jan 2027 02:09:47 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /</pre>
+</body>
+</html>
+== mcp well-known
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 164
+ETag: W/"a4-jRHBl6bYsJ9QMPZiQrxSeHU9uFE"
+Date: Fri, 01 Jan 2027 02:09:47 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"resource":"https://mcp-productcloud.farmacloud.io","authorization_servers":["https://accountsbackend.farmacloud.io"],"scopes_supported":["mcp:productcloud.read"]}
