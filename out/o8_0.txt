@@ -1,0 +1,214 @@
+sh_len=510
+== InternalClientCredentials.php ==
+<?php
+
+declare(strict_types=1);
+
+namespace Api\Infrastructure\OAuth;
+
+use Predis\Client as Redis;
+use Throwable;
+
+/**
+ * Credenciales de cliente de corta vida para las llamadas que el AS se hace a sí mismo (D-10).
+ *
+ * Algunos flujos (autologin, refresco de sesión, cambio de usuario) canjean un código o un refresh
+ * en nombre de un cliente cuyo secret el AS no conoce (solo guarda su hash). Antes usaban una
+ * contraseña común que valía como secret de cualquier cliente. Ahora, para cada canje, se genera un
+ * valor aleatorio ligado a ese cliente que vive 60 s en Redis; `ClientRepository::validateClient` lo
+ * acepta solo si existe y es del mismo cliente. Desde fuera no se puede fabricar sin escribir en Redis.
+ *
+ * No es de un solo uso a propósito: un mismo canje puede validar el cliente más de una vez (el token
+ * nuevo y el legado de `AccessTokenController`).
+ */
+final class InternalClientCredentials
+{
+    public const TTL_SECONDS = 60;
+
+    private const PREFIX = 'internal.';
+
+    private const KEY_PREFIX = 'oauth:internal_client_credential:';
+
+    // Mismo límite que ClientIdentifier: un client_id fuera de rango no puede ser un cliente real.
+    private const MAX_CLIENT_ID_LENGTH = 128;
+
+    public function __construct(
+        private Redis $redis,
+    ) {
+    }
+
+
+    public function issueFor(string $clientIdentifier): string
+    {
+        $secret = self::PREFIX . bin2hex(random_bytes(32));
+
+        // Los endpoints que emiten son públicos: con un client_id imposible no se escribe en Redis.
+        // La credencial devuelta no existe, así que el canje falla con invalid_client.
+        if ('' === $clientIdentifier || \strlen($clientIdentifier) > self::MAX_CLIENT_ID_LENGTH) {
+            return $secret;
+        }
+
+        $this->redis->set(self::key($secret), $clientIdentifier, 'EX', self::TTL_SECONDS);
+
+        return $secret;
+    }
+
+
+    public function isValidFor(string $clientIdentifier, mixed $secret): bool
+    {
+        if (!\is_string($secret) || !str_starts_with($secret, self::PREFIX) || '' === $clientIdentifier) {
+            return false;
+        }
+
+        try {
+            $owner = $this->redis->get(self::key($secret));
+        } catch (Throwable) {
+            return false;
+        }
+
+        return \is_string($owner) && hash_equals($owner, $clientIdentifier);
+    }
+
+
+    private static function key(string $secret): string
+    {
+        // Solo el hash: quien lea Redis no obtiene un secret utilizable.
+        return self::KEY_PREFIX . hash('sha256', $secret);
+    }
+}
+== usages ==
+/tmp/ab/web/src/Api/Application/Service/IdentityAssembler.php:52:        $userUuid         = $identifiers[Param::FARMACLOUD_USER_UUID];
+/tmp/ab/web/src/Api/Application/Commands/OauthStatistics/EnqueueAccesStatisticHandler.php:40:            'user_uuid'             => $identifiers[Param::FARMACLOUD_USER_UUID],
+/tmp/ab/web/src/Api/Domain/Common/Param.php:31:    public const FARMACLOUD_USER_UUID        = 'farmacloud_user_uuid';
+/tmp/ab/web/src/Api/UI/Http/Controller/Oauth/AuthorizationTrait.php:7:use Api\Infrastructure\OAuth\InternalClientCredentials;
+/tmp/ab/web/src/Api/UI/Http/Controller/Oauth/AuthorizationTrait.php:83:            'client_secret' => (new InternalClientCredentials($this->redis))->issueFor($clientId),
+/tmp/ab/web/src/Api/UI/Http/Controller/SessionByUuidController.php:7:use Api\Infrastructure\OAuth\InternalClientCredentials;
+/tmp/ab/web/src/Api/UI/Http/Controller/SessionByUuidController.php:41:        $clientId = $_ENV['FARMACLOUD_USER'];
+/tmp/ab/web/src/Api/UI/Http/Controller/SessionByUuidController.php:57:                'client_secret' => $_ENV['FARMACLOUD_PASSWORD'],
+/tmp/ab/web/src/Api/UI/Http/Controller/SessionByUuidController.php:281:                'client_secret' => (new InternalClientCredentials($this->redis))->issueFor((string) $request->getParam('client_id')),
+/tmp/ab/web/src/Api/UI/Http/Controller/SessionByUuidController.php:308:                'client_secret' => (new InternalClientCredentials($this->redis))->issueFor((string) $request->getParam('client_id')),
+/tmp/ab/web/src/Api/UI/Http/Controller/RefreshMagicTokenController.php:7:use Api\Infrastructure\OAuth\InternalClientCredentials;
+/tmp/ab/web/src/Api/UI/Http/Controller/RefreshMagicTokenController.php:41:            $parsedBody['client_secret'] = (new InternalClientCredentials($this->redis))
+/tmp/ab/web/src/Api/Infrastructure/Repositories/ClientRepository.php:7:use Api\Infrastructure\OAuth\InternalClientCredentials;
+/tmp/ab/web/src/Api/Infrastructure/Repositories/ClientRepository.php:21:        private ?InternalClientCredentials $internalCredentials = null,
+/tmp/ab/web/src/Api/Infrastructure/OAuth/InternalClientCredentials.php:22:final class InternalClientCredentials
+/tmp/ab/web/config/Dependencies/Repositories.php:26:use Api\Infrastructure\OAuth\InternalClientCredentials;
+/tmp/ab/web/config/Dependencies/Repositories.php:107:        new InternalClientCredentials($c['redis']),
+/tmp/ab/web/config/settings/settings_default.php:74:            'client_id'     => $_ENV['FARMACLOUD_USER'],
+/tmp/ab/web/config/settings/settings_default.php:75:            'client_secret' => $_ENV['FARMACLOUD_PASSWORD'],
+== ClientResourcePolicy.php ==
+<?php
+
+declare(strict_types=1);
+
+namespace Api\Domain\Service;
+
+use Api\Domain\Exceptions\ClientResourceLookupFailed;
+use Psr\Log\LoggerInterface;
+
+/**
+ * Decide si un cliente puede pedir un token acotado a un `resource` (FAR-727).
+ *
+ * Es el punto ÚNICO de decisión: lo consultan tanto el Token Exchange como el camino de Resource
+ * Indicators (authorization_code y refresh_token). Tenerlo en un solo sitio es lo que evita que
+ * las dos puertas se desincronicen, que es justo como se abrió el agujero original.
+ *
+ * Devuelve un veredicto en vez de lanzar: la excepción `invalid_target` es un detalle del
+ * transporte HTTP y vive en Infrastructure, así que la traduce quien llama.
+ *
+ * Dos modos, controlados por configuración (`clientResourceEnforce`):
+ *   - observación (por defecto): registra lo que rechazaría y permite igualmente.
+ *   - enforce: deniega de verdad. Se activa tras las dos semanas de observación (FAR-735).
+ *
+ * Un fallo al consultar la lista NUNCA deniega, ni siquiera en enforce: ese estado es un problema
+ * de infraestructura, no una decisión de autorización.
+ */
+final class ClientResourcePolicy
+{
+    private const LOG_MESSAGE         = 'client_resource: resource fuera de la lista del cliente';
+    private const LOG_MESSAGE_NO_LIST = 'client_resource: cliente sin lista';
+    private const LOG_MESSAGE_FAILED  = 'client_resource: no se ha podido consultar la lista, se permite';
+
+    public function __construct(
+        private ClientResourceProvider $provider,
+        private LoggerInterface $logger,
+        private bool $enforce = false,
+    ) {
+    }
+
+    public function allows(?string $clientIdentifier, string $resource, string $grant): bool
+    {
+        if (null === $clientIdentifier || '' === $clientIdentifier) {
+            // No debería ocurrir: ambas puertas preguntan con el identificador del cliente ya
+            // autenticado. Si pasa, es un error de cableado, y en enforce se trata como un
+            // cliente sin lista en vez de como vía libre — si no, bastaría con no mandar el
+            // client_id para saltarse la política entera.
+            $this->logger->info(self::LOG_MESSAGE_NO_LIST, [
+                'client_id' => null,
+                'resource'  => $resource,
+                'grant'     => $grant,
+                'enforced'  => $this->enforce,
+            ]);
+
+            return !$this->enforce;
+        }
+
+        try {
+            $allowed = $this->provider->resourcesFor($clientIdentifier);
+        } catch (ClientResourceLookupFailed $exception) {
+            // Fail-OPEN deliberado, también en enforce: la tabla puede no estar desplegada
+            // todavía, o faltar el GRANT, o haberse caído Postgres. Denegar aquí dejaría sin
+            // tokens acotados a todo el mundo por un problema que no es de autorización.
+            $this->logger->warning(self::LOG_MESSAGE_FAILED, [
+                'client_id' => $clientIdentifier,
+                'resource'  => $resource,
+                'grant'     => $grant,
+                'error'     => $exception->getPrevious()?->getMessage() ?? $exception->getMessage(),
+            ]);
+
+            return true;
+        }
+
+        if (null === $allowed) {
+            // El cliente no tiene lista: hoy se permite, y al activar el rechazo se deniega. Es la
+            // decisión que hace que un cliente nuevo nazca cerrado sin romper a los que ya existen.
+            //
+            // Se deja traza porque durante la observación esta es la rama de TODOS los clientes
+            // (la tabla nace vacía): sin este log, las dos semanas no producirían ningún dato con
+            // el que sembrar las listas, que es justo para lo que existe la fase 1.
+            //
+            // A nivel `info` y no `warning` justamente por eso: durante dos semanas es una línea
+            // por cada emisión acotada, y en esta infraestructura los `warning` levantan alertas.
+            // Para el grep de FAR-734 da igual, el prefijo `client_resource:` es el mismo.
+            $this->logger->info(self::LOG_MESSAGE_NO_LIST, [
+                'client_id' => $clientIdentifier,
+                'resource'  => $resource,
+                'grant'     => $grant,
+                'enforced'  => $this->enforce,
+            ]);
+
+            return !$this->enforce;
+        }
+
+        if (\in_array($resource, $allowed, true)) {
+            return true;
+        }
+
+        // Mensaje fijo y greppable: la fase 2 de FAR-727 consiste en leer exactamente esto.
+        $this->logger->warning(self::LOG_MESSAGE, [
+            'client_id' => $clientIdentifier,
+            'resource'  => $resource,
+            'grant'     => $grant,
+            'allowed'   => $allowed,
+            'enforced'  => $this->enforce,
+        ]);
+
+        return !$this->enforce;
+    }
+}
+== resource provider impl ==
+/tmp/ab/web/src/Api/Domain/Service/ClientResourcePolicy.php:34:        private ClientResourceProvider $provider,
+/tmp/ab/web/src/Api/Domain/Service/ClientResourceProvider.php:19:interface ClientResourceProvider
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:8:use Api\Domain\Service\ClientResourceProvider;
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:13: * Implementación de {@see ClientResourceProvider} sobre la tabla `client_resource` de la BD
+/tmp/ab/web/src/Api/Infrastructure/Repositories/DbClientResourceProvider.php:16:final class DbClientResourceProvider implements ClientResourceProvider
