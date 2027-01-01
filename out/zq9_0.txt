@@ -1,0 +1,17 @@
+sh_len=447
+CREATE TABLE
+COPY 13
+/usr/bin/timeout
+/usr/local/bin/psql
+/usr/bin/nc
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 scope link  src 172.18.0.5 
+search c.farmacloud.internal. google.internal.
+nameserver 127.0.0.11
+options ndots:0
+---
+ERROR:  relation "core.users" does not exist
+LINE 1: select count(*) from core.users
+                             ^
+EXIT=1
+done_zq9
